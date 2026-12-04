@@ -2,13 +2,14 @@
 
 This website provides interactive flowcharts for every GCCIS degree pathway at RIT. Students can organize courses by semester, customize their schedules, and save or reload their progress.
 
+If you would like to contribute to Flowchart Maker, [click here to go to DEVELOP.md](DEVELOP.md). 
+
 Table of Contents:
 * [Features](#features)
 * [How Does the Website Work](#how-does-the-website-work)
 * [Current Templates Available](#current-templates-available)
 * [Abbreviations](#abbreviations)
 * [Technologies Used](#technologies-used)
-* [Possible Improvements](#possible-improvements)
 
 ## Features
 - Interactive drag-and-drop course planning
@@ -156,20 +157,3 @@ Each flowchart is divided into sections by year. Each year has 3 blocks inside o
 
 ### Database
 - [MariaDB](https://mariadb.org/) - Relational database used to store course information. Hosted by [CSH](https://csh.rit.edu/)
-
-## Possible Improvements
-
-### New Features
-
-- [ ] Automatic template creation through RIT website parsing
-- [X] Save and load flowcharts automatically through local storage
-- [ ] Have the ability to export a flowchart into a PDF
-- [ ] Add the ability to create custom course blocks
-- [ ] Add a dark/light mode toggle to the top right of the screen
-- [ ] Add optional patterns corresponding to colors for people with color blindness
-
-### Things to Improve
-
-- [ ] A better disclaimer and credits at the bottom of the pages
-- [ ] A more comprehensive text editor for flowchart notes
-- [ ] A more verbose coloring system handling more codes, themes, etc.

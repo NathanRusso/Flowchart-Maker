@@ -33,7 +33,7 @@ def main():
     for flowchart_path in recent_year_path.iterdir():
         with open(flowchart_path, "r") as flowchart_file:
             flowchart_path = flowchart_file.name
-            flowchart_name = flowchart_path.split("\\")[3].replace(recent_year_name_underscore, new_year_name_underscore)
+            flowchart_name = Path(flowchart_path).parts[3].replace(recent_year_name_underscore, new_year_name_underscore)
             flowchart = json.load(flowchart_file)
             flowchart["title"] = flowchart["title"].replace(recent_year_name, new_year_name)
             with open(f"{templates_directory}/{new_year_name}/{flowchart_name}", "x") as new_flowchart:
