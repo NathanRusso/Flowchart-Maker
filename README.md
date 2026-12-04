@@ -1,8 +1,9 @@
 # Flowchart Maker
 
-This website provides interactive flowcharts for every GCCIS degree pathway at RIT. Students can organize courses by semester, customize their schedules, and save or reload their progress.
+This website provides interactive flowcharts for every GCCIS degree pathway at RIT.
+Students can organize courses by semester, customize their schedules, and save or reload their progress.
 
-If you would like to contribute to Flowchart Maker, [click here to go to DEVELOP.md](DEVELOP.md). 
+If you would like to contribute to Flowchart Maker, [click here to go to CONTRIBUTING.md](CONTRIBUTING.md). 
 
 Table of Contents:
 * [Features](#features)

@@ -1,10 +1,15 @@
 # Flowchart Maker Developer Guide
 
+Below is information to run Flowchart Maker locally.
+You can also see the proposed changes that should be added sometime in the future.
+
+If you want to connect to the database, you will need to receive environment credentials from an active CSH RTP.
+
 Table of Contents:
 * [Possible Improvements](#possible-improvements)
 * [Application Setup](#application-setup)
 * [Application Execution](#application-execution)
-* [Added New Year Flowcharts](#adding-new-year-flowchart)
+* [Adding New Year Flowcharts](#adding-new-year-flowchart)
 
 ## Possible Improvements
 
@@ -93,29 +98,37 @@ pip install -r requirements.txt
 
 ## Application Execution
 
-### Building
+### Building and Running
+
+Creates the image.
 
 ```bash
 docker build -t flowchart-maker .
 ```
 
+Starts the container.
+
 ```bash
 docker run --name flowchart-test -p 8080:8080 --env-file .env flowchart-maker
 ```
 
-### Running 
+### Stopping and Removing 
+
+Stops the container.
 
 ```bash
 docker stop flowchart-test
 ```
 
+Removes the container.
+
 ```bash
 docker rm flowchart-test
 ```
 
-### Restart
+### Restarting
 
-Run this to run the 4 commands above.
+Run this to execute the 4 commands above in the following order: stop, remove, build, and run.
 
 ```bash
 ./update.sh 
