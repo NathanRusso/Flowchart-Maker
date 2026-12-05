@@ -36,7 +36,7 @@ COPY json/templates /usr/share/nginx/html/templates
 COPY favicon.ico /usr/share/nginx/html/
 
 # Copy startup script and make it executable
-COPY start.sh /start.sh
+COPY scripts/start.sh /start.sh
 RUN chmod +x /start.sh
 
 # Start Gunicorn and Nginx

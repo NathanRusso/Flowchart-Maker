@@ -126,12 +126,18 @@ Removes the container.
 docker rm flowchart-test
 ```
 
-### Restarting
-
-Run this in bash to execute the 4 commands above in the following order: stop, remove, build, and run.
+Executes the 2 commands above in the following order: stop, remove. Run this in Bash.
 
 ```bash
-./update.sh 
+./scripts/end.sh 
+```
+
+### Restarting
+
+Executes the 4 commands above in the following order: stop, remove, build, and run. Run this in Bash.
+
+```bash
+./scripts/update.sh 
 ```
 
 ## Adding New Year Flowchart
