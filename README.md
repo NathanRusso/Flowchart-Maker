@@ -15,17 +15,20 @@ Table of Contents:
 ## Features
 - Interactive drag-and-drop course planning
 - Degree templates for all GCCIS pathways
-- Save and load flowcharts
+- Download and upload flowcharts
 - Customizable electives and course options
 - Transfer credit support
 - Dynamic year management
 - Popup course information
+- Automatic local saving
 
 ## How Does the Website Work?
 
 Each flowchart represents a specific GCCIS pathway that one can pursue while at RIT. Each of the provided [templates](#current-templates-available) is set up with all of the required [courses (classes and co-ops)](#course-types) needed to complete the degree.
 
 Users can choose a template from the [available templates](#current-templates-available) along with the academic year to get the desired version. Once selected, they can move the course squares around to match the semesters in which the classes were taken. Then, they can fill in any of the empty course slots or set any of the dropdown courses with classes they have taken. Once satisfied, the flowchart can be saved into the user's file system. Finally, when wanting to view or edit the flowchart again, the user can upload it back to the website.
+
+The website also automatically keeps track of the changes made to your flowchart in local storage. If the user accidentally refreshes the page, the most recent flowchart will automatically repopulate. If the user happens to choose a different template, this action would change the flowchart in local storage.
 
 Additionally, users can click on a course to view more information about it, including its...
 - Full Name
@@ -42,9 +45,9 @@ Each flowchart is divided into sections by year. Each year has 3 blocks inside o
 ### Buttons and Dropdowns
 1. **Select Year** - A dropdown to dictate the academic year version for any chosen template flowchart
 2. **Choose Template** - A dropdown with all [available templates](#current-templates-available) that will load prebuilt flowcharts
-3. **Upload Flowchart** - A button that allows you to upload a saved flowchart
-4. **Save Flowchart** - A button that downloads the current flowchart with all its changes
-5. **Clear Flowchart** - A button that deletes the current flowchart and reverts the website back to its default state
+3. **Upload** - A button that allows you to upload a downloaded flowchart from your device
+4. **Download** - A button that downloads the current flowchart to your device
+5. **Clear** - A button that wipes the current flowchart visually while keeping it in local storage, reverting the view back to its default state
 6. **Add Year** - A button that adds a year section below the lowest year section
 7. **Remove Year** - A button that removes the lowest year section, deleting all data inside of it
 8. **Show Transfer** - A button that shows the transfer section
