@@ -3,7 +3,7 @@
 Below is information to run Flowchart Maker locally.
 You can also see the proposed changes that should be added sometime in the future.
 
-If you want to connect to the database, you will need to receive environment credentials from an active CSH RTP.
+If you want to connect to the database, you will need to receive environment credentials from an active CSH RTP, and you will need to connect to CSHnet.
 
 Table of Contents:
 * [Possible Improvements](#possible-improvements)
@@ -128,7 +128,7 @@ docker rm flowchart-test
 
 ### Restarting
 
-Run this to execute the 4 commands above in the following order: stop, remove, build, and run.
+Run this in bash to execute the 4 commands above in the following order: stop, remove, build, and run.
 
 ```bash
 ./update.sh 
@@ -139,5 +139,5 @@ Run this to execute the 4 commands above in the following order: stop, remove, b
 Creates a new year folder under templates with duplicated files from the most recent year that have their years updated. This should be run before the start of every academic year so the flowchart can be updated.
 
 ```bash
-python3 year.py
+python3 py/year.py
 ```

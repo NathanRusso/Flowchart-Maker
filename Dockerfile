@@ -22,8 +22,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy the Flask/Gunicorn application files
-COPY app.py .
-COPY gunicorn.conf.py .
+COPY py/app.py .
+COPY py/gunicorn.conf.py .
 
 # Replaces the local nginx configuration with the image filesystem
 COPY nginx.conf /etc/nginx/nginx.conf

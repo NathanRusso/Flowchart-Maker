@@ -1,5 +1,5 @@
 /**
- * This file handles creating and loading the actual flowchart. Along with saving it to local storage.
+ * This file handles creating and loading the actual flowchart, along with saving it to local storage.
  */
 
 //------------------------------ IMPORTS BELOW ------------------------------//

@@ -1,6 +1,6 @@
 /**
  * This file contains massive mapping functions for assigning pathways and colors.
- * Note: Unlike other files, 'FUNCTIONS' is above 'DATA'
+ * Note: Unlike other files, the 'FUNCTIONS' section is above the 'DATA' section.
  */
 
 //------------------------------ FUNCTIONS BELOW ------------------------------//
