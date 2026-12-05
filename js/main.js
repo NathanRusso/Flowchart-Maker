@@ -17,8 +17,8 @@ let transferSection = false;    // Whether or not the transfer section is visibl
 const pageTitle = document.getElementById("pageTitle");
 const yearSelect = document.getElementById("yearSelect");
 const fileInput = document.getElementById("fileInput");
-const uploadTemplateButton = document.getElementById("uploadTemplateButton");
-const downloadTemplateButton = document.getElementById("downloadTemplateButton");
+const uploadFlowchartButton = document.getElementById("uploadFlowchartButton");
+const downloadFlowchartButton = document.getElementById("downloadFlowchartButton");
 const pushYearButton = document.getElementById("pushYearButton");
 const popYearButton = document.getElementById("popYearButton");
 const showTransferButton = document.getElementById("showTransferButton");
@@ -38,8 +38,8 @@ const flowchartNotesTitle = document.getElementById("flowchartNotesTitle");
 yearSelect.addEventListener("change", (event) => updateTemplateFlowcharts(event.target.value));
 load.templateSelect.addEventListener("change", (event) => getTemplateFlowchart(event.target.value));
 fileInput.addEventListener("change", (event) => processUploadedFile(event.target.files[0]));
-uploadTemplateButton.addEventListener("click", () => fileInput.click());
-downloadTemplateButton.addEventListener("click", downloadTemplate);
+uploadFlowchartButton.addEventListener("click", () => fileInput.click());
+downloadFlowchartButton.addEventListener("click", downloadFlowchart);
 pushYearButton.addEventListener("click", pushYear);
 popYearButton.addEventListener("click", popYear);
 showTransferButton.addEventListener("click", showTransferSection);
@@ -67,7 +67,7 @@ function displayLocalFlowchart() {
     const [filename, flowchart] = load.getLocalFlowchart();
     if (filename && flowchart) {
         load.setUploadedFilename(filename);
-        generateFlowchartFromTemplate(filename, flowchart, true, false);
+        generateFlowchartFromObject(filename, flowchart, true, false);
     }
 }
 
@@ -125,7 +125,7 @@ async function getTemplateFlowchart(filename) {
     if (!filename) { pageTitle.textContent = defaultTitle; return; };
     const year = yearSelect.value;
     const template  = (await import(`/json/templates/${year}/${filename}`, { with: { type: "json" } })).default;
-    generateFlowchartFromTemplate(filename, template, false, true);
+    generateFlowchartFromObject(filename, template, false, true);
 }
 
 /**
@@ -137,38 +137,38 @@ async function processUploadedFile(file) {
     load.setUploadedFilename(file.name);
     const fileText = await file.text();
     const fileData = JSON.parse(fileText);
-    generateFlowchartFromTemplate(file.name, fileData, true, false);
+    generateFlowchartFromObject(file.name, fileData, true, false);
     fileInput.value = ""; // Makes sure the same file can be uploaded in a row
 }
 
 /**
- * Updates and populates the body given the json template flowchart.
+ * Updates and populates the body given the json flowchart object and filename.
  * Adds a Transfer section for transfer classes.
  * Adds years, each of which have 3 semesters that may or many not contain courses.
  * 
  * @param {string} - the flowchart filename
- * @param {*} template - the flowchart with transfer, year, semester, and course information
+ * @param {*} object - the flowchart object with transfer, year, semester, and course information
  * @param {boolean} resetChoose - whether to reset the "Choose Template"
  * @param {boolean} resetUpload - whether to reset the uploaded filename
  */
-function generateFlowchartFromTemplate(filename, template, resetChoose, resetUpload) {
+function generateFlowchartFromObject(filename, object, resetChoose, resetUpload) {
     // Check JSON file formatting
-    if (!template || typeof template != "object" || Array.isArray(template)
-        || typeof template.title !== "string" ||  !Array.isArray(template.transfer) 
-        || !Array.isArray(template.college) || !Array.isArray(template.notes)) {
+    if (!object || typeof object != "object" || Array.isArray(object)
+        || typeof object.title !== "string" ||  !Array.isArray(object.transfer) 
+        || !Array.isArray(object.college) || !Array.isArray(object.notes)) {
         alert("The given JSON file does not meet the required formatting!");
         pageTitle.textContent = defaultTitle;
         return;
     }
 
     // Saves the current flowchart to local storage
-    load.setLocalFlowchart(filename, template);
+    load.setLocalFlowchart(filename, object);
 
     // Generates the flowchart
-    clearFlowchart(template.title, resetChoose, resetUpload);   // Removes the previous flowchart
-    fillFlowchartTransferYear(template.transfer);               // Handles all transfer classes
-    load.fillFlowchartYears(template.college);                  // Handles all other semesters and their classes
-    fillFlowchartNotes(template.notes);                         // Handles the flowchart notes
+    clearFlowchart(object.title, resetChoose, resetUpload);     // Removes the previous flowchart
+    fillFlowchartTransferYear(object.transfer);                 // Handles all transfer classes
+    load.fillFlowchartYears(object.college);                    // Handles all other semesters and their classes
+    fillFlowchartNotes(object.notes);                           // Handles the flowchart notes
     hideCheckboxesButton.style.display == "none" ? hideCheckboxes() : showCheckboxes();
 
     // Makes sure only the hyper classes linked to a selected option are shown
@@ -213,15 +213,15 @@ function fillFlowchartNotes(notesInfo) {
 /**
  * Converts the current flowchart into a JSON file and downloads it onto your computer.
  */
-function downloadTemplate() {
-    // Creates the JSON template, and converts it into the necessary format
-    const json = load.generateTemplateFromFlowchart()
+function downloadFlowchart() {
+    // Creates the JSON object and converts it into the necessary format
+    const json = load.generateObjectFromFlowchart()
     const jsonString = JSON.stringify(json);
     const jsonBlob = new Blob([jsonString], { type: "application/json" });
     const jsonObjectUrl = URL.createObjectURL(jsonBlob);
 
     // Gets and sets the flowchart filename
-    const jsonFilename = load.getCurrentTemplateFilename()
+    const jsonFilename = load.getCurrentFlowchartFilename()
 
     // Saves the current flowchart to local storage
     load.setLocalFlowchart(jsonFilename, json);

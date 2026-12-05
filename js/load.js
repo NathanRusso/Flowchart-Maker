@@ -104,7 +104,7 @@ export function setLocalFlowchart(filename, flowchart) {
  * Saves the current flowchart and its filename to local storage.
  */
 export function setLocalFlowchartDefault() {
-    setLocalFlowchart(getCurrentTemplateFilename(), generateTemplateFromFlowchart());
+    setLocalFlowchart(getCurrentFlowchartFilename(), generateObjectFromFlowchart());
 }
 
 //------------------------------ FUNCTIONS BELOW (PART 3) ------------------------------//
@@ -114,7 +114,7 @@ export function setLocalFlowchartDefault() {
  * 
  * @returns the filename string
  */
-export function getCurrentTemplateFilename() {
+export function getCurrentFlowchartFilename() {
     const templateSelectValue = templateSelect.value;
     if (templateSelectValue) {
         return templateSelectValue;
@@ -128,9 +128,9 @@ export function getCurrentTemplateFilename() {
 /**
  *  Gets a JSON object of the current displayed flowchart.
  * 
- * @returns the JSON template object
+ * @returns the JSON flowchart object
  */
-export function generateTemplateFromFlowchart() {
+export function generateObjectFromFlowchart() {
     const transfer = [];
     const college = [];
     const notes = [];
@@ -162,14 +162,14 @@ export function generateTemplateFromFlowchart() {
         notes.push(note);
     });
 
-    // Creates the JSON template object
-    const template = {
+    // Creates the JSON flowchart object
+    const flowchart = {
         "title": pageTitle.textContent,
         "transfer": transfer,
         "college": college,
         "notes": notes
     };
-    return template;
+    return flowchart;
 }
 
 /**
@@ -336,7 +336,7 @@ export function fillFlowchartYears(years) {
 }
 
 /**
- * Creates a new year div based on the year information from template flowchart.
+ * Creates a new year div based on the year information from the flowchart file.
  * 
  * @param {*} yearInfo - The object containing the semester objects
  * @param {int} yearCount - The current number of academic years
@@ -370,7 +370,7 @@ function createYear(yearInfo, yearCount) {
 }
 
 /**
- * Creates a new semester div based on the semester information from the template flowchart.
+ * Creates a new semester div based on the semester information from the flowchart file.
  * 
  * @param {*} semesterInfo - The object containing the course objects
  * @param {*} term - The "Fall", "Spring", or "Summer" semester term
@@ -392,7 +392,7 @@ function createSemester(semesterInfo, term, yearCount) {
 }
 
 /**
- * Creates a new course div based on the course information from the template flowchart.
+ * Creates a new course div based on the course information from the flowchart file.
  * 
  * @param {*} courseInfo - The object containing the course information
  * @returns the course div
