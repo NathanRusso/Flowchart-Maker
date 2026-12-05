@@ -85,7 +85,7 @@ sudo apt install -y libmariadb-dev build-essential python3-dev
 Crate a virtual environment, activate it, and install the requirements.
 
 ```bash
-python3 -m venv venv
+python3 -m venv .venv
 ```
 
 ```bash
