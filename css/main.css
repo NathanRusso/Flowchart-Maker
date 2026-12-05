@@ -24,33 +24,33 @@
     background-color: DarkOrange;
 }
 
-#pushYearButton {
+#clearFlowchartButton {
     background-color: Gold;
 }
 
-#popYearButton {
+#pushYearButton {
     background-color: Green;
 }
 
-#showTransferButton {
+#popYearButton {
     background-color: MediumBlue;
 }
 
+#showTransferButton {
+    background-color: DarkViolet;
+    display: none;
+}
+
 #hideTransferButton {
-    background-color: MediumBlue;
+    background-color: DarkViolet;
     display: none;
 }
 
 #showCheckboxesButton {
-    background-color: DarkViolet;
-    display: none;
+    background-color: DeepPink;
 }
 
 #hideCheckboxesButton {
-    background-color: DarkViolet;
-}
-
-#clearFlowchartButton {
     background-color: DeepPink;
 }
 

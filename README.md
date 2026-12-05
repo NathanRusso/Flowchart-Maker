@@ -44,13 +44,13 @@ Each flowchart is divided into sections by year. Each year has 3 blocks inside o
 2. **Choose Template** - A dropdown with all [available templates](#current-templates-available) that will load prebuilt flowcharts
 3. **Upload Flowchart** - A button that allows you to upload a saved flowchart
 4. **Save Flowchart** - A button that downloads the current flowchart with all its changes
-5. **Add Year** - A button that adds a year section below the lowest year section
-6. **Remove Year** - A button that removes the lowest year section, deleting all data inside of it
-7. **Show Transfer** - A button that shows the transfer section
-8. **Hide Transfer** - A button that hides the transfer section, saving all data inside of it
-9. **Show Checkboxes** - A button that shows the course checkboxes
-10. **Hide Checkboxes** - A button that hides the course checkboxes
-11. **Clear Flowchart** - A button that deletes the current flowchart and reverts the website to its default state
+5. **Clear Flowchart** - A button that deletes the current flowchart and reverts the website back to its default state
+6. **Add Year** - A button that adds a year section below the lowest year section
+7. **Remove Year** - A button that removes the lowest year section, deleting all data inside of it
+8. **Show Transfer** - A button that shows the transfer section
+9. **Hide Transfer** - A button that hides the transfer section, saving all data inside of it
+10. **Show Checkboxes** - A button that shows the course checkboxes
+11. **Hide Checkboxes** - A button that hides the course checkboxes
 
 ### Course Types
 

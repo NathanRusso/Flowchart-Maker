@@ -19,13 +19,13 @@ const yearSelect = document.getElementById("yearSelect");
 const fileInput = document.getElementById("fileInput");
 const uploadFlowchartButton = document.getElementById("uploadFlowchartButton");
 const downloadFlowchartButton = document.getElementById("downloadFlowchartButton");
+const clearFlowchartButton = document.getElementById("clearFlowchartButton");
 const pushYearButton = document.getElementById("pushYearButton");
 const popYearButton = document.getElementById("popYearButton");
 const showTransferButton = document.getElementById("showTransferButton");
 const hideTransferButton = document.getElementById("hideTransferButton");
 const showCheckboxesButton = document.getElementById("showCheckboxesButton");
 const hideCheckboxesButton = document.getElementById("hideCheckboxesButton");
-const clearFlowchartButton = document.getElementById("clearFlowchartButton");
 
 const transferYearDiv = document.getElementById("year-0");
 const transferDividerDiv = document.getElementById("year-divider-0");
@@ -40,13 +40,13 @@ load.templateSelect.addEventListener("change", (event) => getTemplateFlowchart(e
 fileInput.addEventListener("change", (event) => processUploadedFile(event.target.files[0]));
 uploadFlowchartButton.addEventListener("click", () => fileInput.click());
 downloadFlowchartButton.addEventListener("click", downloadFlowchart);
+clearFlowchartButton.addEventListener("click", () => clearFlowchart(defaultTitle, true, true));
 pushYearButton.addEventListener("click", pushYear);
 popYearButton.addEventListener("click", popYear);
 showTransferButton.addEventListener("click", showTransferSection);
 hideTransferButton.addEventListener("click", hideTransferSection);
 showCheckboxesButton.addEventListener("click", showCheckboxes);
 hideCheckboxesButton.addEventListener("click", hideCheckboxes);
-clearFlowchartButton.addEventListener("click", () => clearFlowchart(defaultTitle, true, true));
 
 //------------------------------ INITIALIZATION BELOW ------------------------------//
 
@@ -235,6 +235,49 @@ function downloadFlowchart() {
 }
 
 /**
+ * Removes all courses and resets information back to the website default.
+ * 
+ * @param {string} title - the title to display at the top of the website
+ * @param {boolean} resetChoose - whether to reset the "Choose Template"
+ * @param {boolean} resetUpload - whether to reset the uploaded filename
+ */
+function clearFlowchart(title, resetChoose, resetUpload) {
+    // Updates the title at the top of the page
+    pageTitle.textContent = title;
+
+    // Displays or hides the "Flowchart Notes" section and removes its text content
+    if (resetChoose && resetUpload) {
+        flowchartNotesTitle.style.display = "None";
+        load.flowchartNotesList.style.display = "None";
+    } else {
+        flowchartNotesTitle.style.display = "Block";
+        load.flowchartNotesList.style.display = "Block";
+    }
+    load.flowchartNotesList.textContent = "";
+
+    // Resets the "Choose Template" selector to the 1st option
+    if (resetChoose) load.templateSelect.selectedIndex = 0;
+
+    // Resets the uploaded filename
+    if (resetUpload) load.setUploadedFilename(null);
+
+    // Hides the course popup
+    popup.hideCoursePopupQuick();
+
+    // Hides the "Transfer" section and removes its courses
+    hideTransferSection();
+    load.transferDiv.replaceChildren();
+
+    // Removes all years, semesters, and courses, and resets the academic year count
+    const yearCount = load.academicYearCount;
+    for (let i = 1; i <= yearCount; i++) {
+        document.getElementById(`year-${i}`).remove();
+        document.getElementById(`year-divider-${i}`).remove();
+    }
+    load.setAcademicYearCount(0);
+}
+
+/**
  * Adds a new year div to the end of the body.
  */
 function pushYear() {
@@ -348,47 +391,4 @@ function hideCheckboxes() {
     allCheckboxes.forEach(checkbox => checkbox.style.display = "none");
     showCheckboxesButton.style.display = "inline-block";
     hideCheckboxesButton.style.display = "none";
-}
-
-/**
- * Removes all courses and resets information back to the website default.
- * 
- * @param {string} title - the title to display at the top of the website
- * @param {boolean} resetChoose - whether to reset the "Choose Template"
- * @param {boolean} resetUpload - whether to reset the uploaded filename
- */
-function clearFlowchart(title, resetChoose, resetUpload) {
-    // Updates the title at the top of the page
-    pageTitle.textContent = title;
-
-    // Displays or hides the "Flowchart Notes" section and removes its text content
-    if (resetChoose && resetUpload) {
-        flowchartNotesTitle.style.display = "None";
-        load.flowchartNotesList.style.display = "None";
-    } else {
-        flowchartNotesTitle.style.display = "Block";
-        load.flowchartNotesList.style.display = "Block";
-    }
-    load.flowchartNotesList.textContent = "";
-
-    // Resets the "Choose Template" selector to the 1st option
-    if (resetChoose) load.templateSelect.selectedIndex = 0;
-
-    // Resets the uploaded filename
-    if (resetUpload) load.setUploadedFilename(null);
-
-    // Hides the course popup
-    popup.hideCoursePopupQuick();
-
-    // Hides the "Transfer" section and removes its courses
-    hideTransferSection();
-    load.transferDiv.replaceChildren();
-
-    // Removes all years, semesters, and courses, and resets the academic year count
-    const yearCount = load.academicYearCount;
-    for (let i = 1; i <= yearCount; i++) {
-        document.getElementById(`year-${i}`).remove();
-        document.getElementById(`year-divider-${i}`).remove();
-    }
-    load.setAcademicYearCount(0);
 }
