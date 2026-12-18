@@ -33,6 +33,8 @@ COPY *.html /usr/share/nginx/html/
 COPY css /usr/share/nginx/html/css
 COPY js /usr/share/nginx/html/js
 COPY json/templates /usr/share/nginx/html/templates
+COPY sitemap.xml /usr/share/nginx/html/
+COPY robots.txt /usr/share/nginx/html/
 COPY favicon.ico /usr/share/nginx/html/
 
 # Copy startup script and make it executable
