@@ -444,28 +444,28 @@
                     "discipline": "CSCI",
                     "number": 631,
                     "attribute": "* CS Graduate Cluster Elective",
-                    "completed": false
+                    "completed": true
                 },
                 {
                     "courseType": "class-input",
                     "discipline": "CSCI",
                     "number": 635,
                     "attribute": "* CS Graduate Cluster Elective",
-                    "completed": false
+                    "completed": true
                 },
                 {
                     "courseType": "class-input",
                     "discipline": "CSCI",
                     "number": 651,
                     "attribute": "CS Graduate Elective",
-                    "completed": false
+                    "completed": true
                 },
                 {
                     "courseType": "class-input",
                     "discipline": "MATH",
                     "number": 301,
                     "attribute": "Open Elective",
-                    "completed": false
+                    "completed": true
                 }
             ],
             [
