@@ -26,6 +26,7 @@ const showTransferButton = document.getElementById("showTransferButton");
 const hideTransferButton = document.getElementById("hideTransferButton");
 const showCheckboxesButton = document.getElementById("showCheckboxesButton");
 const hideCheckboxesButton = document.getElementById("hideCheckboxesButton");
+const addCourseButton = document.getElementById("addCourseButton");
 
 const transferYearDiv = document.getElementById("year-0");
 const transferDividerDiv = document.getElementById("year-divider-0");
@@ -47,6 +48,7 @@ showTransferButton.addEventListener("click", showTransferSection);
 hideTransferButton.addEventListener("click", hideTransferSection);
 showCheckboxesButton.addEventListener("click", showCheckboxes);
 hideCheckboxesButton.addEventListener("click", hideCheckboxes);
+addCourseButton.addEventListener("click", addCourse)
 
 //------------------------------ INITIALIZATION BELOW ------------------------------//
 
@@ -262,7 +264,7 @@ function clearFlowchart(title, resetChoose, resetUpload) {
     if (resetUpload) load.setUploadedFilename(null);
 
     // Hides the course popup
-    popup.hideCoursePopupQuick();
+    popup.hideCourseDetailPopupQuick();
 
     // Hides the "Transfer" section and removes its courses
     hideTransferSection();
@@ -391,4 +393,8 @@ function hideCheckboxes() {
     allCheckboxes.forEach(checkbox => checkbox.style.display = "none");
     showCheckboxesButton.style.display = "inline-block";
     hideCheckboxesButton.style.display = "none";
+}
+
+function addCourse() {
+
 }

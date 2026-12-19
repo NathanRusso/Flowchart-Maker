@@ -4,57 +4,57 @@
 
 //------------------------------ DATA BELOW ------------------------------//
 
-const coursePopup = document.getElementById("coursePopup");
-const coursePopupButton = document.getElementById("coursePopupButton");
-const coursePopupTitle = document.getElementById("coursePopupTitle");
-const coursePopupDescription = document.getElementById("coursePopupDescription");
-const coursePopupPrerequisites = document.getElementById("coursePopupPrerequisites");
-const coursePopupOffered = document.getElementById("coursePopupOfferedContent");
-const coursePopupContact = document.getElementById("coursePopupContactContent");
+const courseDetailPopup = document.getElementById("courseDetailPopup");
+const courseDetailPopupButton = document.getElementById("courseDetailPopupButton");
+const courseDetailPopupTitle = document.getElementById("courseDetailPopupTitle");
+const courseDetailPopupDescription = document.getElementById("courseDetailPopupDescription");
+const courseDetailPopupPrerequisites = document.getElementById("courseDetailPopupPrerequisites");
+const courseDetailPopupOffered = document.getElementById("courseDetailPopupOfferedContent");
+const courseDetailPopupContact = document.getElementById("courseDetailPopupContactContent");
 
 export const courseRegex = /^[A-Z]{4}-[0-9]{1,3}H?$/;
 let courseInformationCache = {}     // A mapping of courses to their database information
 
 //------------------------------ EVENT LISTENERS BELOW ------------------------------//
 
-coursePopupButton.addEventListener("click", hideCoursePopup);
+courseDetailPopupButton.addEventListener("click", hideCourseDetailPopup);
 
 //------------------------------ FUNCTIONS BELOW ------------------------------//
 
 /**
  * Hides the course information popup.
  */
-function hideCoursePopup() {
-    coursePopup.classList.remove("reveal");
-    coursePopup.classList.add("hide");
-    coursePopup.dataset.courseDiscipline = "";
-    coursePopup.dataset.courseNumber = "";
+function hideCourseDetailPopup() {
+    courseDetailPopup.classList.remove("reveal");
+    courseDetailPopup.classList.add("hide");
+    courseDetailPopup.dataset.courseDiscipline = "";
+    courseDetailPopup.dataset.courseNumber = "";
 
     // Hides the element from the DOM view without blocking animation
     // "once: true" deletes the event listener
-    coursePopup.addEventListener("animationend", () => { 
-        coursePopup.style.display = "none";
-        coursePopup.classList.remove("hide");
+    courseDetailPopup.addEventListener("animationend", () => { 
+        courseDetailPopup.style.display = "none";
+        courseDetailPopup.classList.remove("hide");
     }, { once: true });
 }
 
 /**
  * Hides the course information popup, with no animation.
  */
-export function hideCoursePopupQuick() {
-    coursePopup.classList.remove("reveal");
-    coursePopup.dataset.courseDiscipline = "";
-    coursePopup.dataset.courseNumber = ""; 
-    coursePopup.style.display = "none";
+export function hideCourseDetailPopupQuick() {
+    courseDetailPopup.classList.remove("reveal");
+    courseDetailPopup.dataset.courseDiscipline = "";
+    courseDetailPopup.dataset.courseNumber = ""; 
+    courseDetailPopup.style.display = "none";
 }
 
 /**
- * Reveals the course information popup.W
+ * Reveals the course information popup.
  */
-function revealCoursePopup() {
-    coursePopup.style.display = "flex";
-    coursePopup.classList.remove("hide");
-    coursePopup.classList.add("reveal");
+function revealCourseDetailPopup() {
+    courseDetailPopup.style.display = "flex";
+    courseDetailPopup.classList.remove("hide");
+    courseDetailPopup.classList.add("reveal");
 }
 
 /**
@@ -62,7 +62,7 @@ function revealCoursePopup() {
  * 
  * @param {*} target - the courseDiv event target
  */
-export function displayCoursePopup(target) {
+export function displayCourseDetailPopup(target) {
     const tagName = target.tagName;
     if (tagName == "INPUT" || tagName == "OPTION" || tagName == "SELECT") return;
 
@@ -122,26 +122,26 @@ export function displayCoursePopup(target) {
     }
 
     // Check if the current course is currently displayed. Hide it if it is
-    const datasetDiscipline = coursePopup.dataset?.courseDiscipline;
-    const datasetNumber = coursePopup.dataset?.courseNumber;
+    const datasetDiscipline = courseDetailPopup.dataset?.courseDiscipline;
+    const datasetNumber = courseDetailPopup.dataset?.courseNumber;
     if (datasetDiscipline === courseDiscipline && datasetNumber === courseNumber) {
-        hideCoursePopup();
+        hideCourseDetailPopup();
         return;
     }
-    coursePopup.dataset.courseDiscipline = courseDiscipline;
-    coursePopup.dataset.courseNumber = courseNumber;
+    courseDetailPopup.dataset.courseDiscipline = courseDiscipline;
+    courseDetailPopup.dataset.courseNumber = courseNumber;
 
     // Check if the user already asked for the course
     const courseKey = `${courseDiscipline}-${courseNumber}`;
     if (Object.hasOwn(courseInformationCache, courseKey)) {
         const popupInformation = courseInformationCache[courseKey];
-        coursePopup.style.borderColor = popupInformation.borderColor;
-        coursePopupTitle.textContent = popupInformation.title;
-        coursePopupDescription.textContent = popupInformation.description;
-        coursePopupPrerequisites.textContent = popupInformation.prerequisites;
-        coursePopupOffered.textContent = popupInformation.typically_offered;
-        coursePopupContact.textContent = popupInformation.contact_hours;
-        revealCoursePopup();
+        courseDetailPopup.style.borderColor = popupInformation.borderColor;
+        courseDetailPopupTitle.textContent = popupInformation.title;
+        courseDetailPopupDescription.textContent = popupInformation.description;
+        courseDetailPopupPrerequisites.textContent = popupInformation.prerequisites;
+        courseDetailPopupOffered.textContent = popupInformation.typically_offered;
+        courseDetailPopupContact.textContent = popupInformation.contact_hours;
+        revealCourseDetailPopup();
         return;
     }
 
@@ -151,22 +151,22 @@ export function displayCoursePopup(target) {
             alert(`Cannot find information on course ${courseDiscipline}-${courseNumber}!`);
             return;
         }
-        coursePopup.style.borderColor = courseColor;
+        courseDetailPopup.style.borderColor = courseColor;
         const courseCreditString = courseDBInfo.credits == 1 ? "Credit" : "Credits";
-        coursePopupTitle.textContent = `${courseDBInfo.code}-${courseDBInfo.course} ${courseDBInfo.title} (${courseDBInfo.credits} ${courseCreditString})`;
-        coursePopupDescription.textContent = courseDBInfo.description.replace(/\u001A/g, "'");              // Handles character issue in database dump.
-        coursePopupPrerequisites.textContent = courseDBInfo.prerequisites.replace(/\u001A/g, "'") ?? "";    // Handles character issue in database dump.
-        coursePopupOffered.textContent = courseDBInfo.typically_offered ?? "";
-        coursePopupContact.textContent = courseDBInfo.contact_hours ?? "";
+        courseDetailPopupTitle.textContent = `${courseDBInfo.code}-${courseDBInfo.course} ${courseDBInfo.title} (${courseDBInfo.credits} ${courseCreditString})`;
+        courseDetailPopupDescription.textContent = courseDBInfo.description.replace(/\u001A/g, "'");              // Handles character issue in database dump.
+        courseDetailPopupPrerequisites.textContent = courseDBInfo.prerequisites.replace(/\u001A/g, "'") ?? "";    // Handles character issue in database dump.
+        courseDetailPopupOffered.textContent = courseDBInfo.typically_offered ?? "";
+        courseDetailPopupContact.textContent = courseDBInfo.contact_hours ?? "";
         courseInformationCache[courseKey] = {
             borderColor: courseColor,
-            title: coursePopupTitle.textContent,
-            description: coursePopupDescription.textContent,
-            prerequisites: coursePopupPrerequisites.textContent,
-            typically_offered: coursePopupOffered.textContent,
-            contact_hours: coursePopupContact.textContent
+            title: courseDetailPopupTitle.textContent,
+            description: courseDetailPopupDescription.textContent,
+            prerequisites: courseDetailPopupPrerequisites.textContent,
+            typically_offered: courseDetailPopupOffered.textContent,
+            contact_hours: courseDetailPopupContact.textContent
         }
-        revealCoursePopup();
+        revealCourseDetailPopup();
     });
 }
 

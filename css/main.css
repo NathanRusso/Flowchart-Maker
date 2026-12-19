@@ -54,7 +54,11 @@
     background-color: DeepPink;
 }
 
-#coursePopup {
+#addCourseButton {
+    background-color: LightPink;
+}
+
+#courseDetailPopup {
     opacity: 0;
     display: none;
     flex-wrap: nowrap;
@@ -80,17 +84,17 @@
     z-index: 3;
 }
 
-#coursePopup.reveal {
+#courseDetailPopup.reveal {
     display: flex;
     animation: fadeInEffect 0.2s ease-out forwards;
 }
 
-#coursePopup.hide {
+#courseDetailPopup.hide {
     display: flex;
     animation: fadeOutEffect 0.2s ease-out forwards;
 }
 
-#coursePopup button {
+#courseDetailPopup button {
     display: inline-flex;
     justify-content: center;    /* Centers horizontally */
     align-items: center;        /* Centers vertically */
@@ -110,12 +114,12 @@
     z-index: 4;
 }
 
-#coursePopup button:hover {
+#courseDetailPopup button:hover {
     background-color: var(--x-color);
     color: var(--button-text-color);
 }
 
-.coursePopupInformation {
+.courseDetailPopupInformation {
     display: block;
     justify-content: left;      /* left horizontally */
     align-items: center;        /* Centers vertically */
@@ -124,7 +128,7 @@
     border: none;
 }
 
-#coursePopupTitle {
+#courseDetailPopupTitle {
     font-weight: bold;
     padding-right: 17px;
 }
@@ -276,7 +280,7 @@ input[type="checkbox"] {
 }
 
 @media (orientation:portrait) {
-    #coursePopup {
+    #courseDetailPopup {
         left: 10%;
         width: 80vw;
     }

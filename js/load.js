@@ -681,7 +681,7 @@ export function createCourse(courseInfo) {
     checkbox.addEventListener("change", () => setLocalFlowchartDefault());
 
     // Adds an event listener to display the class information pop-up
-    courseDiv.addEventListener("click", (event) => popup.displayCoursePopup(event.target));
+    courseDiv.addEventListener("click", (event) => popup.displayCourseDetailPopup(event.target));
 
     return courseDiv;
 }
