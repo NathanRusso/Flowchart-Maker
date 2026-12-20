@@ -84,8 +84,8 @@
 }
 
 #courseCreationPopup {
-    /*opacity: 0;*/
-    /*display: none;*/
+    opacity: 0;
+    display: none;
     flex-wrap: nowrap;
     flex-direction: column;
     justify-content: flex-start;

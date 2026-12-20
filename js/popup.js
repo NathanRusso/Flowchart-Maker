@@ -4,6 +4,9 @@
 
 //------------------------------ DATA BELOW ------------------------------//
 
+const courseCreationPopup = document.getElementById("courseCreationPopup");
+const courseCreationPopupXButton = document.getElementById("courseCreationPopupXButton");
+
 const courseDetailPopup = document.getElementById("courseDetailPopup");
 const courseDetailPopupXButton = document.getElementById("courseDetailPopupXButton");
 const courseDetailPopupTitle = document.getElementById("courseDetailPopupTitle");
@@ -17,44 +20,69 @@ let courseInformationCache = {}     // A mapping of courses to their database in
 
 //------------------------------ EVENT LISTENERS BELOW ------------------------------//
 
-courseDetailPopupXButton.addEventListener("click", hideCourseDetailPopup);
+courseCreationPopupXButton.addEventListener("click", () => hideCoursePopup(courseCreationPopup));
+courseDetailPopupXButton.addEventListener("click", () => hideCoursePopup(courseDetailPopup));
 
 //------------------------------ FUNCTIONS BELOW ------------------------------//
 
 /**
- * Hides the course information popup.
+ * Hides the given course popup.
+ * The popup is either the 'Creation' or 'Detail' popup.
+ * 
+ * @param {*} popup - the course popup HTML div element.
  */
-function hideCourseDetailPopup() {
-    courseDetailPopup.classList.remove("reveal");
-    courseDetailPopup.classList.add("hide");
-    courseDetailPopup.dataset.courseDiscipline = "";
-    courseDetailPopup.dataset.courseNumber = "";
+function hideCoursePopup(popup) {
+    popup.classList.remove("reveal");
+    popup.classList.add("hide");
+    popup.dataset.courseDiscipline = "";
+    popup.dataset.courseNumber = "";
 
     // Hides the element from the DOM view without blocking animation
     // "once: true" deletes the event listener
-    courseDetailPopup.addEventListener("animationend", () => { 
-        courseDetailPopup.style.display = "none";
-        courseDetailPopup.classList.remove("hide");
+    popup.addEventListener("animationend", () => { 
+        popup.style.display = "none";
+        popup.classList.remove("hide");
     }, { once: true });
 }
 
 /**
- * Hides the course information popup, with no animation.
+ * Hides the given course popup, with no animation.
+ * The popup is either the 'Creation' or 'Detail' popup.
+ * 
+ * @param {*} popup - the course popup HTML div element.
  */
-export function hideCourseDetailPopupQuick() {
-    courseDetailPopup.classList.remove("reveal");
-    courseDetailPopup.dataset.courseDiscipline = "";
-    courseDetailPopup.dataset.courseNumber = ""; 
-    courseDetailPopup.style.display = "none";
+function hideCoursePopupQuick(popup) {
+    popup.classList.remove("reveal");
+    popup.dataset.courseDiscipline = "";
+    popup.dataset.courseNumber = ""; 
+    popup.style.display = "none";
 }
 
 /**
- * Reveals the course information popup.
+ * Hides both course popups, with no animation.
  */
-function revealCourseDetailPopup() {
-    courseDetailPopup.style.display = "flex";
-    courseDetailPopup.classList.remove("hide");
-    courseDetailPopup.classList.add("reveal");
+export function hideCoursePopupsQuick() {
+    hideCoursePopupQuick(courseCreationPopup);
+    hideCoursePopupQuick(courseDetailPopup);
+}
+
+/**
+ * Reveals the given course popup.
+ * The popup is either the 'Creation' or 'Detail' popup.
+ * 
+ * @param {*} popup - the course popup HTML div element.
+ */
+function revealCoursePopup(popup) {
+    popup.style.display = "flex";
+    popup.classList.remove("hide");
+    popup.classList.add("reveal");
+}
+
+/**
+ * Displays the course creation popup.
+ */
+export function displayCourseCreationPopup() {
+    revealCoursePopup(courseCreationPopup);
 }
 
 /**
@@ -125,7 +153,7 @@ export function displayCourseDetailPopup(target) {
     const datasetDiscipline = courseDetailPopup.dataset?.courseDiscipline;
     const datasetNumber = courseDetailPopup.dataset?.courseNumber;
     if (datasetDiscipline === courseDiscipline && datasetNumber === courseNumber) {
-        hideCourseDetailPopup();
+        hideCoursePopup(courseDetailPopup);
         return;
     }
     courseDetailPopup.dataset.courseDiscipline = courseDiscipline;
@@ -141,7 +169,7 @@ export function displayCourseDetailPopup(target) {
         courseDetailPopupPrerequisites.textContent = popupInformation.prerequisites;
         courseDetailPopupOffered.textContent = popupInformation.typically_offered;
         courseDetailPopupContact.textContent = popupInformation.contact_hours;
-        revealCourseDetailPopup();
+        revealCoursePopup(courseDetailPopup);
         return;
     }
 
@@ -166,7 +194,7 @@ export function displayCourseDetailPopup(target) {
             typically_offered: courseDetailPopupOffered.textContent,
             contact_hours: courseDetailPopupContact.textContent
         }
-        revealCourseDetailPopup();
+        revealCoursePopup(courseDetailPopup);
     });
 }
 

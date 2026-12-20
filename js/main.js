@@ -48,7 +48,7 @@ showTransferButton.addEventListener("click", showTransferSection);
 hideTransferButton.addEventListener("click", hideTransferSection);
 showCheckboxesButton.addEventListener("click", showCheckboxes);
 hideCheckboxesButton.addEventListener("click", hideCheckboxes);
-addCourseButton.addEventListener("click", addCourse)
+addCourseButton.addEventListener("click", popup.displayCourseCreationPopup)
 
 //------------------------------ INITIALIZATION BELOW ------------------------------//
 
@@ -266,8 +266,8 @@ function clearFlowchart(title, resetChoose, resetUpload) {
     // Resets the uploaded filename
     if (resetUpload) load.setUploadedFilename(null);
 
-    // Hides the course popup
-    popup.hideCourseDetailPopupQuick();
+    // Hides the course popups
+    popup.hideCoursePopupsQuick();
 
     // Hides the "Transfer" section and removes its courses
     hideTransferSection();
