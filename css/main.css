@@ -117,6 +117,7 @@
     text-align: center;
     font-size: 1.5rem;
     font-weight: bold;
+    text-decoration: underline;
 }
 
 #courseCreationPopupBody {
@@ -133,19 +134,25 @@
 }
 
 #courseCreationPopupCodeInput {
+    width: 100px;
     background-color: var(--text-color);
 }
 
 #courseCreationPopupNameInput {
+    width: 50%;
     background-color: var(--text-color);
 }
 
 #courseCreationPopupFoot {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     height: calc(15% - 10px);
     margin: 5px;
 }
 
 #courseCreationPopupConfirmButton {
+    margin-bottom: 0;
     background-color: var(--text-color);
 }
 

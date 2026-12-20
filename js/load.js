@@ -436,7 +436,7 @@ export function createCourse(courseInfo) {
     if (validHyperChildId) courseDiv.dataset.courseHyperChildId = courseHyperChildId;
     if (validExoticId) courseDiv.dataset.courseExoticId = courseExoticId;
 
-    // Add everything to the course divs
+    // Add everything to the course div
     switch (courseType) {
         case "co-op-required": {
             courseDiv.className = "co-op";
@@ -703,7 +703,7 @@ function createCourseInput(savedCourse) {
     });
 
     // Adds event listeners
-    bindCourseInput(input);
+    bindCourseInput(input, true);
 
     // Sets the current class if possible
     if (popup.courseRegex.test(savedCourse)) input.value = savedCourse;
@@ -714,8 +714,9 @@ function createCourseInput(savedCourse) {
  * Binds an input element to a multitude of event listeners.
  * 
  * @param {*} input - the HTML input object.
+ * @param {boolean} flag - the flag to indicate if the flowchart should be saved on success.
  */
-export function bindCourseInput(input) {
+export function bindCourseInput(input, flag) {
     // Ensures any letters given are uppercase
     input.addEventListener("input", () => input.value = input.value.toUpperCase());
 
@@ -737,7 +738,7 @@ export function bindCourseInput(input) {
         if (currentValue && !popup.courseRegex.test(currentValue)) {
             alert("Format must be in ABCD-123, ABCD-123H, or blank!");
             setTimeout(() => input.focus(), 0); // Prevents alert loop
-        } else {
+        } else if (flag) {
             // Saves the current flowchart to local storage
             setLocalFlowchartDefault();
         }

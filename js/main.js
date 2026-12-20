@@ -61,7 +61,7 @@ updateTemplateFlowcharts(yearSelect.value);
 displayLocalFlowchart();
 
 // Adds the necessary event listeners to the add course popup
-load.bindCourseInput(document.getElementById("courseCreationPopupCodeInput"));
+load.bindCourseInput(document.getElementById("courseCreationPopupCodeInput"), false);
 
 //------------------------------ FUNCTIONS BELOW ------------------------------//
 
@@ -396,8 +396,4 @@ function hideCheckboxes() {
     allCheckboxes.forEach(checkbox => checkbox.style.display = "none");
     showCheckboxesButton.style.display = "inline-block";
     hideCheckboxesButton.style.display = "none";
-}
-
-function addCourse() {
-
 }

@@ -2,10 +2,21 @@
  * This file handles all logic for the course popup, including its database call.
  */
 
+//------------------------------ IMPORTS BELOW ------------------------------//
+
+import * as match from "/js/match.js";
+
 //------------------------------ DATA BELOW ------------------------------//
+
+const flowchartBody = document.getElementById("flowchartBody");
 
 const courseCreationPopup = document.getElementById("courseCreationPopup");
 const courseCreationPopupXButton = document.getElementById("courseCreationPopupXButton");
+const courseCreationPopupTypeSelect = document.getElementById("courseCreationPopupTypeSelect");
+const courseCreationPopupAttributeSelect = document.getElementById("courseCreationPopupAttributeSelect");
+const courseCreationPopupCodeInput = document.getElementById("courseCreationPopupCodeInput");
+const courseCreationPopupNameInput = document.getElementById("courseCreationPopupNameInput");
+const courseCreationPopupConfirmButton = document.getElementById("courseCreationPopupConfirmButton");
 
 const courseDetailPopup = document.getElementById("courseDetailPopup");
 const courseDetailPopupXButton = document.getElementById("courseDetailPopupXButton");
@@ -22,8 +33,10 @@ let courseInformationCache = {}     // A mapping of courses to their database in
 
 courseCreationPopupXButton.addEventListener("click", () => hideCoursePopup(courseCreationPopup));
 courseDetailPopupXButton.addEventListener("click", () => hideCoursePopup(courseDetailPopup));
+courseCreationPopupTypeSelect.addEventListener("change", (event) => updateCourseCreationPopupOnType(event.target.value));
+courseCreationPopupConfirmButton.addEventListener("click", createCourseFromPopup);
 
-//------------------------------ FUNCTIONS BELOW ------------------------------//
+//------------------------------ FUNCTIONS BELOW (PART 1) ------------------------------//
 
 /**
  * Hides the given course popup.
@@ -78,11 +91,197 @@ function revealCoursePopup(popup) {
     popup.classList.add("reveal");
 }
 
+//------------------------------ FUNCTIONS BELOW (PART 2) ------------------------------//
+
+/**
+ * Removes the ability to interact with an element.
+ * 
+ * @param {*} element - the HTML element to block.
+ */
+function blockDisableElement(element) {
+    element.disabled = true;
+    element.style.opacity = "0.5";
+}
+
+/**
+ * Adds the ability to interact with an element.
+ * 
+ * @param {*} element - the HTML element to unblock.
+ */
+function unblockDisableElement(element) {
+    element.disabled = false;
+    element.style.opacity = "";
+}
+
+/**
+ * Blocks or unblocks certain elements based on which course type is selected.
+ * 
+ * @param {string} courseType - the value of the selected course type.
+ */
+function updateCourseCreationPopupOnType(courseType) {
+    switch (courseType) {
+        case "co-op-required": {
+            blockDisableElement(courseCreationPopupAttributeSelect);
+            unblockDisableElement(courseCreationPopupCodeInput);
+            unblockDisableElement(courseCreationPopupNameInput);
+            break;
+        }
+        case "class-required": {
+            blockDisableElement(courseCreationPopupAttributeSelect);
+            unblockDisableElement(courseCreationPopupCodeInput);
+            unblockDisableElement(courseCreationPopupNameInput);
+            break;
+        }
+        case "class-input": {
+            unblockDisableElement(courseCreationPopupAttributeSelect);
+            unblockDisableElement(courseCreationPopupCodeInput);
+            blockDisableElement(courseCreationPopupNameInput);
+            break;
+        }
+    }
+}
+
+//------------------------------ FUNCTIONS BELOW (PART 3) ------------------------------//
+
 /**
  * Displays the course creation popup.
  */
 export function displayCourseCreationPopup() {
+    blockDisableElement(courseCreationPopupAttributeSelect);
+    unblockDisableElement(courseCreationPopupCodeInput);
+    unblockDisableElement(courseCreationPopupNameInput);
     revealCoursePopup(courseCreationPopup);
+}
+
+function createCourseFromPopup() {
+    // Create course div
+    const courseDiv = document.createElement("div");
+
+    // Get all possible data
+    const courseType = courseCreationPopupTypeSelect.value;
+    const courseAttribute = courseCreationPopupAttributeSelect.value;
+    const courseCode = courseCreationPopupCodeInput.value.trim();
+    const courseDiscipline = courseCode.split("-")[0] ?? "";
+    const courseNumber = courseCode.split("-")[1] ?? null;
+    const courseName = courseCreationPopupNameInput.value.trim();
+
+    // Save all possible data
+    courseDiv.dataset.courseType = courseType;
+    courseDiv.dataset.courseAttribute = courseAttribute;
+    courseDiv.dataset.courseDiscipline = courseDiscipline;
+    courseDiv.dataset.courseNumber = courseNumber;
+    courseDiv.dataset.courseName = courseName;
+
+    // Add everything to the course div
+    switch (courseType) {
+        case "co-op-required": {
+            if (!courseCode) {
+                alert("Course code must be included to create a 'Required Co-op Course'. Format must be in ABCD-123 or ABCD-123H!");
+                return;
+            }
+            courseDiv.className = "co-op";
+            courseDiv.textContent = `${courseName} (${courseCode})`;
+            break;
+        }
+        case "class-required": {
+            if (!courseCode) {
+                alert("Course code must be included to create a 'Required Co-op Course'. Format must be in ABCD-123 or ABCD-123H!");
+                return;
+            }
+            courseDiv.className = "class";
+            courseDiv.textContent = `${courseCode}\n\n${courseName}`
+            courseDiv.style.borderColor = match.getDisciplineColor(courseDiscipline);
+            break;
+        }
+        case "class-input": {
+            courseDiv.className = "class";
+
+            // Creates the label to go above the input
+            const label = document.createElement("label");
+            label.textContent = courseAttribute;
+
+            // Creates the class input
+            const input = Object.assign(document.createElement("input"), {
+                type: "text",
+                placeholder: "ABCD-123",
+                pattern: "[A-Z]{4}-[0-9]{1,3}H?",
+                minLength: 6,
+                maxLength: 9
+            });
+
+            // Ensures any letters given are uppercase
+            input.addEventListener("input", () => input.value = input.value.toUpperCase());
+
+            // Ensures valid characters are entered in the input
+            input.addEventListener("keypress", (event) => {
+                const preInputLength = input.value.length;
+                const key = event.key.toUpperCase(); // Converts letters to uppercase for the check only
+                const condition1 = preInputLength < 4 && !/[A-Z]/.test(key);                        // Characters 1-4
+                const condition2 = preInputLength == 4 && key != "-";                               // Character 5
+                const condition3 = preInputLength > 4 && preInputLength < 8 && !/[0-9]/.test(key);  // Characters 6-8
+                const condition4 = preInputLength == 8 && key != "H";                               // Character 9 (Optional)
+                const condition5 = preInputLength == 9;                                             // Extra
+                if (condition1 || condition2 || condition3 || condition4 || condition5) event.preventDefault();
+            });
+            
+            // Ensures a valid string is saved
+            input.addEventListener("blur", (event) => {
+                const currentValue = event.target.value;
+                if (currentValue && !courseRegex.test(currentValue)) {
+                    alert("Format must be in ABCD-123, ABCD-123H, or blank!");
+                    setTimeout(() => input.focus(), 0); // Prevents alert loop
+                } else {
+                    // Saves the current flowchart to local storage
+                    setLocalFlowchartDefault();
+                }
+            });
+
+            // Sets the current class if possible
+            if (courseRegex.test(courseCode)) input.value = courseCode;
+
+            // Sets the border color and adds the label and input to the course div
+            courseDiv.style.borderColor = match.getAttributeColor(courseAttribute);
+            courseDiv.append(label);
+            courseDiv.append(input);
+            break;
+        }
+    }
+
+    // Adds a checkbox to mark if a class has been taken yet
+    const checkbox = Object.assign(document.createElement("input"), {
+        type: "checkbox",
+        name: "courseCheckbox",
+        checked: false
+    });
+    courseDiv.append(checkbox); // Must come after text content assignment
+
+    // Saves the current flowchart to local storage on change
+    checkbox.addEventListener("change", () => setLocalFlowchartDefault());
+
+    // Adds an event listener to display the class information pop-up
+    courseDiv.addEventListener("click", (event) => displayCourseDetailPopup(event.target));
+
+    // Adds the new course div to the end of the flowchart
+    addCourseFromPopupToFlowchart(courseDiv);
+
+    // Hide the course creation popup
+    hideCoursePopupQuick(courseCreationPopup);
+}
+
+/**
+ * Adds the course div to the end of the flowchart.
+ * 
+ * @param {*} courseDiv - the HTML course div element.
+ */
+function addCourseFromPopupToFlowchart(courseDiv) {
+    const lastYear = parseInt(flowchartBody.children[flowchartBody.children.length - 2].id.split("-")[1], 10);
+    if (lastYear == 0) {
+        const semesterDiv = document.getElementById("transfer");
+        semesterDiv.append(courseDiv)
+    } else {
+        const semesterDiv = document.getElementById(`Summer-${lastYear}`);
+        semesterDiv.append(courseDiv);
+    }
 }
 
 /**
