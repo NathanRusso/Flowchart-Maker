@@ -5,7 +5,7 @@
 //------------------------------ DATA BELOW ------------------------------//
 
 const courseDetailPopup = document.getElementById("courseDetailPopup");
-const courseDetailPopupButton = document.getElementById("courseDetailPopupButton");
+const courseDetailPopupXButton = document.getElementById("courseDetailPopupXButton");
 const courseDetailPopupTitle = document.getElementById("courseDetailPopupTitle");
 const courseDetailPopupDescription = document.getElementById("courseDetailPopupDescription");
 const courseDetailPopupPrerequisites = document.getElementById("courseDetailPopupPrerequisites");
@@ -17,7 +17,7 @@ let courseInformationCache = {}     // A mapping of courses to their database in
 
 //------------------------------ EVENT LISTENERS BELOW ------------------------------//
 
-courseDetailPopupButton.addEventListener("click", hideCourseDetailPopup);
+courseDetailPopupXButton.addEventListener("click", hideCourseDetailPopup);
 
 //------------------------------ FUNCTIONS BELOW ------------------------------//
 

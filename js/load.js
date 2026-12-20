@@ -702,6 +702,20 @@ function createCourseInput(savedCourse) {
         maxLength: 9
     });
 
+    // Adds event listeners
+    bindCourseInput(input);
+
+    // Sets the current class if possible
+    if (popup.courseRegex.test(savedCourse)) input.value = savedCourse;
+    return input;
+}
+
+/**
+ * Binds an input element to a multitude of event listeners.
+ * 
+ * @param {*} input - the HTML input object.
+ */
+export function bindCourseInput(input) {
     // Ensures any letters given are uppercase
     input.addEventListener("input", () => input.value = input.value.toUpperCase());
 
@@ -728,10 +742,6 @@ function createCourseInput(savedCourse) {
             setLocalFlowchartDefault();
         }
     });
-
-    // Sets the current class if possible
-    if (popup.courseRegex.test(savedCourse)) input.value = savedCourse;
-    return input;
 }
 
 /**

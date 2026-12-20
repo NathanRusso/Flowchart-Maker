@@ -60,6 +60,9 @@ updateTemplateFlowcharts(yearSelect.value);
 // Loads a pre-saved flowchart if it exists
 displayLocalFlowchart();
 
+// Adds the necessary event listeners to the add course popup
+load.bindCourseInput(document.getElementById("courseCreationPopupCodeInput"));
+
 //------------------------------ FUNCTIONS BELOW ------------------------------//
 
 /**

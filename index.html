@@ -45,11 +45,70 @@
     <button id="addCourseButton" class="toolbar" type="button">Add Course <i class="fa-solid fa-plus"></i></button>
 
     <div id="courseCreationPopup">
+        <button id="courseCreationPopupXButton" class="coursePopupXButton"><i class="fa-solid fa-xmark"></i></button>
+        <div id="courseCreationPopupHead">
+            <div id="courseCreationPopupTitle">Create Custom Course</div>
+        </div>
+        <div id="courseCreationPopupBody">
+            Select Course Type:
+            <select id="courseCreationPopupTypeSelect" class="toolbar">
+                <option value="co-op-required">Co-op Required</option>
+                <option value="class-required">Class Required</option>
+                <option value="class-input">Class Input</option>
+            </select>
 
+            <br>
+
+            Select Course Attribute:
+            <select id="courseCreationPopupAttributeSelect" class="toolbar">
+                <optgroup label="Open and Wellness">
+                    <option value="Open Elective">Open Elective</option>
+                    <option value="Wellness Course">Wellness Course</option>
+                </optgroup>
+                <optgroup label="General Education">
+                    <option value="Gen Ed: Artistic Perspective">Gen Ed: Artistic Perspective</option>
+                    <option value="Gen Ed: Elective">Gen Ed: Elective</option>
+                    <option value="Gen Ed: Ethical Perspective">Gen Ed: Ethical Perspective</option>
+                    <option value="Gen Ed: Global Perspective">Gen Ed: Global Perspective</option>
+                    <option value="Gen Ed: Immersion">Gen Ed: Immersion</option>
+                    <option value="Gen Ed: Mathematical Perspective">Gen Ed: Mathematical Perspective</option>
+                    <option value="Gen Ed: Natural Science Inquiry Perspective">Gen Ed: Natural Science Inquiry Perspective</option>
+                    <option value="Gen Ed: Scientific Principles Perspective">Gen Ed: Scientific Principles Perspective</option>
+                    <option value="Gen Ed: Social Perspective">Gen Ed: Social Perspective</option>
+                </optgroup>
+                <optgroup label="Lab Science">
+                    <option value="Lab Science: Lab">Lab Science: Lab</option>
+                    <option value="Lab Science: Lab 1">Lab Science: Lab 1</option>
+                    <option value="Lab Science: Lab 2">Lab Science: Lab 2</option>
+                    <option value="Lab Science: Lecture">Lab Science: Lecture</option>
+                    <option value="Lab Science: Lecture 1">Lab Science: Lecture 1</option>
+                    <option value="Lab Science: Lecture 2">Lab Science: Lecture 2</option>
+                </optgroup>
+                <optgroup label="Writing Intensive">
+                    <option value="Writing Intensive: First Year">Writing Intensive: First Year</option>
+                    <option value="Writing Intensive: Gen Ed">Writing Intensive: Gen Ed</option>
+                    <option value="Writing Intensive: Program">Writing Intensive: Program</option>
+                </optgroup>
+            </select>
+
+            <br>
+
+            Enter Course Code:
+            <input id="courseCreationPopupCodeInput" class="toolbar" type="text" placeholder="ABCD-123" pattern="[A-Z]{4}-[0-9]{1,3}H?" minlength=6 maxlength=9>
+
+            <br>
+            
+            Enter Course Name:
+            <input id="courseCreationPopupNameInput" class="toolbar" type="text" placeholder="My Class Name" >
+
+        </div>
+        <div id="courseCreationPopupFoot">
+            <button id="courseCreationPopupConfirmButton" class="toolbar">Confirm <i class="fa-solid fa-check"></i></button>
+        </div>
     </div>
 
     <div id="courseDetailPopup">
-        <button id="courseDetailPopupButton"><i class="fa-solid fa-xmark"></i></button>
+        <button id="courseDetailPopupXButton" class="coursePopupXButton"><i class="fa-solid fa-xmark"></i></button>
         <div id="courseDetailPopupTitle" class="courseDetailPopupInformation"></div>
         <div id="courseDetailPopupDescription" class="courseDetailPopupInformation"></div>
         <div id="courseDetailPopupPrerequisites" class="courseDetailPopupInformation"></div>
