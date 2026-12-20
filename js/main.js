@@ -20,13 +20,13 @@ const fileInput = document.getElementById("fileInput");
 const uploadFlowchartButton = document.getElementById("uploadFlowchartButton");
 const downloadFlowchartButton = document.getElementById("downloadFlowchartButton");
 const clearFlowchartButton = document.getElementById("clearFlowchartButton");
+const addCourseButton = document.getElementById("addCourseButton");
 const pushYearButton = document.getElementById("pushYearButton");
 const popYearButton = document.getElementById("popYearButton");
 const showTransferButton = document.getElementById("showTransferButton");
 const hideTransferButton = document.getElementById("hideTransferButton");
 const showCheckboxesButton = document.getElementById("showCheckboxesButton");
 const hideCheckboxesButton = document.getElementById("hideCheckboxesButton");
-const addCourseButton = document.getElementById("addCourseButton");
 
 const transferYearDiv = document.getElementById("year-0");
 const transferDividerDiv = document.getElementById("year-divider-0");
@@ -42,13 +42,13 @@ fileInput.addEventListener("change", (event) => processUploadedFile(event.target
 uploadFlowchartButton.addEventListener("click", () => fileInput.click());
 downloadFlowchartButton.addEventListener("click", downloadFlowchart);
 clearFlowchartButton.addEventListener("click", () => clearFlowchart(defaultTitle, true, true));
+addCourseButton.addEventListener("click", popup.displayCourseCreationPopup)
 pushYearButton.addEventListener("click", pushYear);
 popYearButton.addEventListener("click", popYear);
 showTransferButton.addEventListener("click", showTransferSection);
 hideTransferButton.addEventListener("click", hideTransferSection);
 showCheckboxesButton.addEventListener("click", showCheckboxes);
 hideCheckboxesButton.addEventListener("click", hideCheckboxes);
-addCourseButton.addEventListener("click", popup.displayCourseCreationPopup)
 
 //------------------------------ INITIALIZATION BELOW ------------------------------//
 

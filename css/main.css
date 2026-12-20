@@ -28,8 +28,12 @@
     background-color: Gold;
 }
 
-#pushYearButton {
+#addCourseButton {
     background-color: Green;
+}
+
+#pushYearButton {
+    background-color: DarkTurquoise;
 }
 
 #popYearButton {
@@ -52,10 +56,6 @@
 
 #hideCheckboxesButton {
     background-color: DeepPink;
-}
-
-#addCourseButton {
-    background-color: LightPink;
 }
 
 .coursePopupXButton {
