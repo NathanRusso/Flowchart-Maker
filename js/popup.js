@@ -29,12 +29,25 @@ const courseDetailPopupContact = document.getElementById("courseDetailPopupConta
 
 let courseInformationCache = {}     // A mapping of courses to their database information
 
+let setLocalFlowchartDefaultCallback = null;
+
 //------------------------------ EVENT LISTENERS BELOW ------------------------------//
 
 courseCreationPopupXButton.addEventListener("click", () => hideCoursePopup(courseCreationPopup));
 courseDetailPopupXButton.addEventListener("click", () => hideCoursePopup(courseDetailPopup));
 courseCreationPopupTypeSelect.addEventListener("change", (event) => updateCourseCreationPopupOnType(event.target.value));
 courseCreationPopupConfirmButton.addEventListener("click", createCourseFromPopup);
+
+//------------------------------ FUNCTIONS BELOW (PART 0) ------------------------------//
+
+/**
+ * Sets the function used to save the current flowchart to local storage.
+ * 
+ * @param {Function} callback - the function that saves the flowchart locally.
+ */
+export function saveLocalFlowchartDefaultCallback(callback) {
+    setLocalFlowchartDefaultCallback = callback;
+}
 
 //------------------------------ FUNCTIONS BELOW (PART 1) ------------------------------//
 
@@ -153,6 +166,9 @@ export function displayCourseCreationPopup() {
     revealCoursePopup(courseCreationPopup);
 }
 
+/**
+ * Creates a new course and adds it to the end of the flowchart based on the creation popup if possible.
+ */
 function createCourseFromPopup() {
     // Create course div
     const courseDiv = document.createElement("div");
@@ -162,7 +178,7 @@ function createCourseFromPopup() {
     const courseAttribute = courseCreationPopupAttributeSelect.value;
     const courseCode = courseCreationPopupCodeInput.value.trim();
     const courseDiscipline = courseCode.split("-")[0] ?? "";
-    const courseNumber = courseCode.split("-")[1] ?? null;
+    const courseNumber = Number(courseCode.split("-")[1]) ?? null;
     const courseName = courseCreationPopupNameInput.value.trim();
 
     // Save all possible data
@@ -180,7 +196,7 @@ function createCourseFromPopup() {
                 return;
             }
             courseDiv.className = "co-op";
-            courseDiv.textContent = `${courseName} (${courseCode})`;
+            courseDiv.textContent = `${courseName} (${courseDiscipline}-${courseNumber})`;
             break;
         }
         case "class-required": {
@@ -189,7 +205,7 @@ function createCourseFromPopup() {
                 return;
             }
             courseDiv.className = "class";
-            courseDiv.textContent = `${courseCode}\n\n${courseName}`
+            courseDiv.textContent = `${courseDiscipline}-${courseNumber}\n\n${courseName}`
             courseDiv.style.borderColor = match.getDisciplineColor(courseDiscipline);
             break;
         }
@@ -232,7 +248,7 @@ function createCourseFromPopup() {
                     setTimeout(() => input.focus(), 0); // Prevents alert loop
                 } else {
                     // Saves the current flowchart to local storage
-                    setLocalFlowchartDefault();
+                    setLocalFlowchartDefaultCallback();
                 }
             });
 
@@ -255,16 +271,17 @@ function createCourseFromPopup() {
     });
     courseDiv.append(checkbox); // Must come after text content assignment
 
-    // TODO IT HAS NO ACCESS TO THIS
-
     // Saves the current flowchart to local storage on change
-    checkbox.addEventListener("change", () => setLocalFlowchartDefault());
+    checkbox.addEventListener("change", () => setLocalFlowchartDefaultCallback());
 
     // Adds an event listener to display the class information pop-up
     courseDiv.addEventListener("click", (event) => displayCourseDetailPopup(event.target));
 
     // Adds the new course div to the end of the flowchart
     addCourseFromPopupToFlowchart(courseDiv);
+
+    // Saves the current flowchart to local storage
+    setLocalFlowchartDefaultCallback();
 
     // Hide the course creation popup
     hideCoursePopupQuick(courseCreationPopup);
@@ -282,12 +299,12 @@ function createCourseFromPopup() {
  * @param {*} courseDiv - the HTML course div element.
  */
 function addCourseFromPopupToFlowchart(courseDiv) {
-    const lastYear = parseInt(flowchartBody.children[flowchartBody.children.length - 2].id.split("-")[1], 10);
-    if (lastYear == 0) {
+    const academicYearCount = single.getAcademicYearCount();
+    if (academicYearCount == 0) {
         const semesterDiv = document.getElementById("transfer");
         semesterDiv.append(courseDiv)
     } else {
-        const semesterDiv = document.getElementById(`summer-${lastYear}`);
+        const semesterDiv = document.getElementById(`summer-${academicYearCount}`);
         semesterDiv.append(courseDiv);
     }
 }

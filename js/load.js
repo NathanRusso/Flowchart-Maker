@@ -15,12 +15,16 @@ export const templateSelect = document.getElementById("templateSelect");
 export const transferDiv = document.getElementById("transfer");
 export const flowchartNotesList = document.getElementById("flowchartNotesList");
 
-export let uploadedFilename = null;     // The filename of the uploaded file
-
+let uploadedFilename = null;            // The filename of the uploaded file
 let hyperDictionary = {}                // A mapping of hyperParentIds to hyperChildIds to their courseDivs
 let initialHyperChildIds = {}           // A mapping of hyperParentIds to the initial hyperChildIds
 let exoticDictionary = {}               // A mapping of exoticIds to lists if related courseDivs
 let initialExoticIndexes = {}           // A mapping of exoticIds to the initial selected index
+
+//------------------------------ INITIALIZATION BELOW ------------------------------//
+
+// Passes the set local flowchart function so the newly created courses can save themselves.
+popup.saveLocalFlowchartDefaultCallback(setLocalFlowchartDefault);
 
 //------------------------------ FUNCTIONS BELOW (PART 1) ------------------------------//
 
