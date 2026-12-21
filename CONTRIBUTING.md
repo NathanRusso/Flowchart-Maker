@@ -24,6 +24,7 @@ Table of Contents:
 
 ### Things to Improve
 
+- [ ] A better deletion mechanism that works on all devices 
 - [ ] A better disclaimer and credits at the bottom of the pages
 - [ ] A more comprehensive text editor for flowchart notes
 - [ ] A more verbose coloring system handling more codes, themes, etc.

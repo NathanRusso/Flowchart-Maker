@@ -38,7 +38,7 @@ Additionally, users can left-click on a course to view more information about it
 - Typically Offered
 - Contact Hours
 
-If users right-click on course, they will be met with a popup where they can decide to delete the course or not.
+If users right-click on course, they will be met with a popup where they can decide to delete the course or not. One thing to note is that the right-click may not work on all devices, such as an iPhone.
 
 ### Flowchart Format
 
