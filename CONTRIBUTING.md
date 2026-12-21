@@ -18,12 +18,13 @@ Table of Contents:
 - [ ] Automatic template creation through RIT website parsing
 - [X] Save and load flowcharts automatically through local storage
 - [ ] Have the ability to export a flowchart into a PDF
-- [ ] Add the ability to create custom course blocks
+- [X] Add the ability to create and delete course blocks
 - [ ] Add a dark/light mode toggle to the top right of the screen
 - [ ] Add optional patterns corresponding to colors for people with color blindness
 
 ### Things to Improve
 
+- [ ] A better deletion mechanism that works on all devices 
 - [ ] A better disclaimer and credits at the bottom of the pages
 - [ ] A more comprehensive text editor for flowchart notes
 - [ ] A more verbose coloring system handling more codes, themes, etc.

@@ -36,6 +36,7 @@
     <button id="uploadFlowchartButton" class="toolbar" type="button">Upload <i class="fa-solid fa-arrow-up"></i></button>
     <button id="downloadFlowchartButton" class="toolbar" type="button">Download <i class="fa-solid fa-arrow-down"></i></button>
     <button id="clearFlowchartButton" class="toolbar" type="button">Clear <i class="fa-solid fa-xmark"></i></button>
+    <button id="addCourseButton" class="toolbar" type="button">Add Course <i class="fa-solid fa-plus"></i></button>
     <button id="pushYearButton" class="toolbar" type="button">Add Year <i class="fa-solid fa-plus"></i></button>
     <button id="popYearButton" class="toolbar" type="button">Remove Year <i class="fa-solid fa-xmark"></i></button>
     <button id="showTransferButton" class="toolbar" type="button">Show Transfer <i class="fa-solid fa-plus"></i></button>
@@ -43,16 +44,81 @@
     <button id="showCheckboxesButton" class="toolbar" type="button">Show Checkboxes <i class="fa-solid fa-plus"></i></button>
     <button id="hideCheckboxesButton" class="toolbar" type="button">Hide Checkboxes <i class="fa-solid fa-minus"></i></button>
 
-    <div id="coursePopup">
-        <button id="coursePopupButton"><i class="fa-solid fa-xmark"></i></button>
-        <div id="coursePopupTitle" class="coursePopupInformation"></div>
-        <div id="coursePopupDescription" class="coursePopupInformation"></div>
-        <div id="coursePopupPrerequisites" class="coursePopupInformation"></div>
-        <div id="coursePopupOffered" class="coursePopupInformation">
-            <b>Typically Offered:&nbsp;</b><span id="coursePopupOfferedContent"></span>
+    <div id="courseCreationPopup">
+        <button id="courseCreationPopupXButton" class="coursePopupXButton"><i class="fa-solid fa-xmark"></i></button>
+        <div id="courseCreationPopupHead">
+            <div id="courseCreationPopupTitle">Create Custom Course</div>
         </div>
-        <div id="coursePopupContact" class="coursePopupInformation">
-            <b>Contact Hours:&nbsp;</b><span id="coursePopupContactContent"></span>
+        <div id="courseCreationPopupBody">
+            Select Course Type:
+            <select id="courseCreationPopupTypeSelect" class="toolbar">
+                <option value="co-op-required">Co-op Required</option>
+                <option value="class-required">Class Required</option>
+                <option value="class-input">Class Input</option>
+            </select>
+
+            <br>
+
+            Select Course Attribute:
+            <select id="courseCreationPopupAttributeSelect" class="toolbar">
+                <option value="Open Elective">Open Elective</option>
+                <option value="Wellness Course">Wellness Course</option>
+                <optgroup label="General Education">
+                    <option value="Gen Ed: Artistic Perspective">Gen Ed: Artistic Perspective</option>
+                    <option value="Gen Ed: Elective">Gen Ed: Elective</option>
+                    <option value="Gen Ed: Ethical Perspective">Gen Ed: Ethical Perspective</option>
+                    <option value="Gen Ed: Global Perspective">Gen Ed: Global Perspective</option>
+                    <option value="Gen Ed: Immersion">Gen Ed: Immersion</option>
+                    <option value="Gen Ed: Mathematical Perspective">Gen Ed: Mathematical Perspective</option>
+                    <option value="Gen Ed: Natural Science Inquiry Perspective">Gen Ed: Natural Science Inquiry Perspective</option>
+                    <option value="Gen Ed: Scientific Principles Perspective">Gen Ed: Scientific Principles Perspective</option>
+                    <option value="Gen Ed: Social Perspective">Gen Ed: Social Perspective</option>
+                </optgroup>
+                <optgroup label="Lab Science">
+                    <option value="Lab Science: Lab">Lab Science: Lab</option>
+                    <option value="Lab Science: Lab 1">Lab Science: Lab 1</option>
+                    <option value="Lab Science: Lab 2">Lab Science: Lab 2</option>
+                    <option value="Lab Science: Lecture">Lab Science: Lecture</option>
+                    <option value="Lab Science: Lecture 1">Lab Science: Lecture 1</option>
+                    <option value="Lab Science: Lecture 2">Lab Science: Lecture 2</option>
+                </optgroup>
+                <optgroup label="Writing Intensive">
+                    <option value="Writing Intensive: First Year">Writing Intensive: First Year</option>
+                    <option value="Writing Intensive: Gen Ed">Writing Intensive: Gen Ed</option>
+                    <option value="Writing Intensive: Program">Writing Intensive: Program</option>
+                </optgroup>
+            </select>
+
+            <br>
+
+            Enter Course Code:
+            <input id="courseCreationPopupCodeInput" class="toolbar" type="text" placeholder="ABCD-123" pattern="[A-Z]{4}-[0-9]{1,3}H?" minlength=6 maxlength=9>
+
+            <br>
+            
+            Enter Course Name:
+            <input id="courseCreationPopupNameInput" class="toolbar" type="text" placeholder="My Class Name" minlength=1 maxlength=200>
+
+            <br>
+
+            Note: The course code and name are not verified when creating a course, so make sure the inputted information is accurate.
+
+        </div>
+        <div id="courseCreationPopupFoot">
+            <button id="courseCreationPopupConfirmButton" class="toolbar">Confirm <i class="fa-solid fa-check"></i></button>
+        </div>
+    </div>
+
+    <div id="courseDetailPopup">
+        <button id="courseDetailPopupXButton" class="coursePopupXButton"><i class="fa-solid fa-xmark"></i></button>
+        <div id="courseDetailPopupTitle" class="courseDetailPopupInformation"></div>
+        <div id="courseDetailPopupDescription" class="courseDetailPopupInformation"></div>
+        <div id="courseDetailPopupPrerequisites" class="courseDetailPopupInformation"></div>
+        <div id="courseDetailPopupOffered" class="courseDetailPopupInformation">
+            <b>Typically Offered:&nbsp;</b><span id="courseDetailPopupOfferedContent"></span>
+        </div>
+        <div id="courseDetailPopupContact" class="courseDetailPopupInformation">
+            <b>Contact Hours:&nbsp;</b><span id="courseDetailPopupContactContent"></span>
         </div>
     </div>
 
@@ -73,7 +139,8 @@
         <li>Fill elective and course option slots using the provided text boxes and dropdown menus.</li>
         <li>Add or remove years and manage transfer courses as needed.</li>
         <li>Save your flowchart locally and reload it later to continue editing.</li>
-        <li>Click on a course to view more information about it, including its full name, credits, description, prerequisites, and more.</li>
+        <li>Left-click on a course to view its credits, description, prerequisites, and more.</li>
+        <li>Right-click on a course to delete it.</li>
         <li>For a more in-depth explanation, visit the <a href="/about.html">About</a> page.</li>
     </ul>
 

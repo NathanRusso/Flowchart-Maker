@@ -30,13 +30,15 @@ Users can choose a template from the [available templates](#current-templates-av
 
 The website also automatically keeps track of the changes made to your flowchart in local storage. If the user accidentally refreshes the page, the most recent flowchart will automatically repopulate. If the user happens to choose a different template, this action would change the flowchart in local storage.
 
-Additionally, users can click on a course to view more information about it, including its...
+Additionally, users can left-click on a course to view more information about it, including its...
 - Full Name
 - Credits
 - Description
 - Prerequisites
 - Typically Offered
 - Contact Hours
+
+If users right-click on course, they will be met with a popup where they can decide to delete the course or not. One thing to note is that the right-click may not work on all devices, such as an iPhone.
 
 ### Flowchart Format
 
@@ -48,12 +50,13 @@ Each flowchart is divided into sections by year. Each year has 3 blocks inside o
 3. **Upload** - A button that allows you to upload a downloaded flowchart from your device
 4. **Download** - A button that downloads the current flowchart to your device
 5. **Clear** - A button that wipes the current flowchart visually while keeping it in local storage, reverting the view back to its default state
-6. **Add Year** - A button that adds a year section below the lowest year section
-7. **Remove Year** - A button that removes the lowest year section, deleting all data inside of it
-8. **Show Transfer** - A button that shows the transfer section
-9. **Hide Transfer** - A button that hides the transfer section, saving all data inside of it
-10. **Show Checkboxes** - A button that shows the course checkboxes
-11. **Hide Checkboxes** - A button that hides the course checkboxes
+6. **Add Course** - A button that displays a course creation popup, allowing you to customize a new course and add it to the end of the template.
+7. **Add Year** - A button that adds a year section below the lowest year section
+8. **Remove Year** - A button that removes the lowest year section, deleting all data inside of it
+9. **Show Transfer** - A button that shows the transfer section
+10. **Hide Transfer** - A button that hides the transfer section, saving all data inside of it
+11. **Show Checkboxes** - A button that shows the course checkboxes
+12. **Hide Checkboxes** - A button that hides the course checkboxes
 
 ### Course Types
 

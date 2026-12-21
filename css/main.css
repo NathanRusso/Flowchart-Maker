@@ -28,8 +28,12 @@
     background-color: Gold;
 }
 
-#pushYearButton {
+#addCourseButton {
     background-color: Green;
+}
+
+#pushYearButton {
+    background-color: DarkTurquoise;
 }
 
 #popYearButton {
@@ -54,7 +58,114 @@
     background-color: DeepPink;
 }
 
-#coursePopup {
+.coursePopupXButton {
+    display: inline-flex;
+    justify-content: center;    /* Centers horizontally */
+    align-items: center;        /* Centers vertically */
+    top: 2px;
+    right: 2px;
+    width: 15px;
+    height: 15px;
+    margin: 0px;
+    padding: 0px;
+    border: 0px;
+    border-radius: 3px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-size: 1.2rem;
+    cursor: pointer;
+    position: absolute;
+    z-index: 10;
+}
+
+.coursePopupXButton:hover {
+    background-color: var(--x-color);
+    color: var(--button-text-color);
+}
+
+#courseCreationPopup {
+    opacity: 0;
+    display: none;
+    flex-wrap: nowrap;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    top: 50%;
+    left: 25%;
+    width: 55vw;
+    min-height: 0;
+    max-height: 80vh;
+    transform: translateY(-50%);    /* Moves popup back up 50% of its height */
+    border: 5px solid var(--text-color);
+    border-radius: 5px;
+    box-shadow: 5px 5px 15px var(--shadow-color);
+    color: var(--text-color);
+    background-color: var(--background-color);
+    font-size: 0.9rem;
+    overflow-wrap: break-word;
+    position: fixed;
+    z-index: 4;
+}
+
+#courseCreationPopupHead {
+    height: calc(20% - 10px);
+    margin: 5px;
+}
+
+#courseCreationPopupTitle {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+#courseCreationPopupBody {
+    height: calc(70% - 10px);
+    margin: 5px;
+}
+
+#courseCreationPopupTypeSelect {
+    max-width: calc(100% - 10px);
+    background-color: var(--text-color);
+}
+
+#courseCreationPopupAttributeSelect {
+    max-width: calc(100% - 10px);
+    background-color: var(--text-color);
+}
+
+#courseCreationPopupCodeInput {
+    max-width: calc(100% - 10px);
+    background-color: var(--text-color);
+}
+
+#courseCreationPopupNameInput {
+    max-width: calc(100% - 10px);
+    background-color: var(--text-color);
+}
+
+#courseCreationPopupFoot {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: calc(10% - 10px);
+    margin: 5px;
+}
+
+#courseCreationPopupConfirmButton {
+    margin-bottom: 0;
+    color: var(--background-color);
+    background-color: var(--text-color);
+}
+
+#courseCreationPopupConfirmButton:hover {
+    color: var(--text-color);
+    background-color: var(--check-color);
+}
+
+#courseDetailPopup {
     opacity: 0;
     display: none;
     flex-wrap: nowrap;
@@ -80,42 +191,7 @@
     z-index: 3;
 }
 
-#coursePopup.reveal {
-    display: flex;
-    animation: fadeInEffect 0.2s ease-out forwards;
-}
-
-#coursePopup.hide {
-    display: flex;
-    animation: fadeOutEffect 0.2s ease-out forwards;
-}
-
-#coursePopup button {
-    display: inline-flex;
-    justify-content: center;    /* Centers horizontally */
-    align-items: center;        /* Centers vertically */
-    top: 2px;
-    right: 2px;
-    width: 15px;
-    height: 15px;
-    margin: 0px;
-    padding: 0px;
-    border: 0px;
-    border-radius: 3px;
-    background-color: var(--background-color);
-    color: var(--text-color);
-    font-size: 1.2rem;
-    cursor: pointer;
-    position: absolute;
-    z-index: 4;
-}
-
-#coursePopup button:hover {
-    background-color: var(--x-color);
-    color: var(--button-text-color);
-}
-
-.coursePopupInformation {
+.courseDetailPopupInformation {
     display: block;
     justify-content: left;      /* left horizontally */
     align-items: center;        /* Centers vertically */
@@ -124,9 +200,19 @@
     border: none;
 }
 
-#coursePopupTitle {
+#courseDetailPopupTitle {
     font-weight: bold;
     padding-right: 17px;
+}
+
+#courseCreationPopup.reveal, #courseDetailPopup.reveal {
+    display: flex;
+    animation: fadeInEffect 0.2s ease-out forwards;
+}
+
+#courseCreationPopup.hide, #courseDetailPopup.hide {
+    display: flex;
+    animation: fadeOutEffect 0.2s ease-out forwards;
 }
 
 #transfer {
@@ -168,7 +254,7 @@
     margin: 5px auto;
 }
 
-.semester[data-term="Fall"], .semester[data-term="Spring"] {
+.semester[data-term="fall"], .semester[data-term="spring"] {
     padding-bottom: 5px;
     border-bottom: 1px solid var(--divider-color);
 }
@@ -276,7 +362,7 @@ input[type="checkbox"] {
 }
 
 @media (orientation:portrait) {
-    #coursePopup {
+    #courseCreationPopup, #courseDetailPopup {
         left: 10%;
         width: 80vw;
     }

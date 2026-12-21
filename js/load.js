@@ -6,51 +6,32 @@
 
 import * as match from "/js/match.js";
 import * as popup from "/js/popup.js";
+import * as single from "/js/single.js";
 
 //------------------------------ DATA BELOW ------------------------------//
 
-export const years = [
-  "First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth",
-  "Eleventh", "Twelfth", "Thirteenth", "Fourteenth", "Fifteenth", "Sixteenth", "Seventeenth", "Eighteenth", "Nineteenth", "Twentieth",
-  "Twenty-First", "Twenty-Second", "Twenty-Third", "Twenty-Fourth", "Twenty-Fifth", "Twenty-Sixth", "Twenty-Seventh", "Twenty-Eighth", "Twenty-Ninth", "Thirtieth",
-  "Thirty-First", "Thirty-Second", "Thirty-Third", "Thirty-Fourth", "Thirty-Fifth", "Thirty-Sixth", "Thirty-Seventh", "Thirty-Eighth", "Thirty-Ninth", "Fortieth",
-  "Forty-First", "Forty-Second", "Forty-Third", "Forty-Fourth", "Forty-Fifth", "Forty-Sixth", "Forty-Seventh", "Forty-Eighth", "Forty-Ninth", "Fiftieth",
-  "Fifty-First", "Fifty-Second", "Fifty-Third", "Fifty-Fourth", "Fifty-Fifth", "Fifty-Sixth", "Fifty-Seventh", "Fifty-Eighth", "Fifty-Ninth", "Sixtieth",
-  "Sixty-First", "Sixty-Second", "Sixty-Third", "Sixty-Fourth", "Sixty-Fifth", "Sixty-Sixth", "Sixty-Seventh", "Sixty-Eighth", "Sixty-Ninth", "Seventieth",
-  "Seventy-First", "Seventy-Second", "Seventy-Third", "Seventy-Fourth", "Seventy-Fifth", "Seventy-Sixth", "Seventy-Seventh", "Seventy-Eighth", "Seventy-Ninth", "Eightieth",
-  "Eighty-First", "Eighty-Second", "Eighty-Third", "Eighty-Fourth", "Eighty-Fifth", "Eighty-Sixth", "Eighty-Seventh", "Eighty-Eighth", "Eighty-Ninth", "Ninetieth",
-  "Ninety-First", "Ninety-Second", "Ninety-Third", "Ninety-Fourth", "Ninety-Fifth", "Ninety-Sixth", "Ninety-Seventh", "Ninety-Eighth", "Ninety-Ninth", "One Hundredth"
-];
-export const semesters = ["Fall", "Spring", "Summer"];
+const flowchartBody = document.getElementById("flowchartBody");
+const templateSelect = document.getElementById("templateSelect");
+const transferDiv = document.getElementById("transfer");
+const flowchartNotesList = document.getElementById("flowchartNotesList");
 
-export const flowchartBody = document.getElementById("flowchartBody");
-export const templateSelect = document.getElementById("templateSelect");
-export const transferDiv = document.getElementById("transfer");
-export const flowchartNotesList = document.getElementById("flowchartNotesList");
-
-export let academicYearCount = 0;       // The numbers of years of school currently being listed
-export let uploadedFilename = null;     // The filename of the uploaded file
-
+let uploadedFilename = null;            // The filename of the uploaded file
 let hyperDictionary = {}                // A mapping of hyperParentIds to hyperChildIds to their courseDivs
 let initialHyperChildIds = {}           // A mapping of hyperParentIds to the initial hyperChildIds
 let exoticDictionary = {}               // A mapping of exoticIds to lists if related courseDivs
 let initialExoticIndexes = {}           // A mapping of exoticIds to the initial selected index
 
-//------------------------------ FUNCTIONS BELOW (PART 1) ------------------------------//
+//------------------------------ INITIALIZATION BELOW ------------------------------//
 
-/**
- * Sets the academic year count to the given count.
- * 
- * @param {number} count - the number of academic years
- */
-export function setAcademicYearCount(count) {
-    academicYearCount = count;
-}
+// Passes the set local flowchart function so the newly created courses can save themselves.
+popup.saveLocalFlowchartDefaultCallback(setLocalFlowchartDefault);
+
+//------------------------------ FUNCTIONS BELOW (PART 1) ------------------------------//
 
 /**
  * Sets the uploaded filename to the given filename.
  * 
- * @param {string} filename - the string filename
+ * @param {string} filename - the string filename.
  */
 export function setUploadedFilename(filename) {
     uploadedFilename = filename;
@@ -59,7 +40,7 @@ export function setUploadedFilename(filename) {
 /**
  *  Makes the given div element sortable.
  * 
- * @param {*} element - the given semester div
+ * @param {*} element - the given semester div.
  */
 export function makeSortable(element) {
     Sortable.create(element, {
@@ -77,7 +58,7 @@ export function makeSortable(element) {
 /**
  * Gets the flowchart and its filename from local storage and if they exists.
  * 
- * @returns a list containing the flowchart filename and its JSON object
+ * @returns a list containing the flowchart filename and its JSON object.
  */
 export function getLocalFlowchart() {
     const filename = localStorage.getItem("filename");
@@ -92,8 +73,8 @@ export function getLocalFlowchart() {
 /**
  * Saves the input flowchart and its filename to local storage.
  * 
- * @param {string} filename - The flowchart filename
- * @param {*} flowchart - The flowchart json object
+ * @param {string} filename - The flowchart filename.
+ * @param {*} flowchart - The flowchart json object.
  */
 export function setLocalFlowchart(filename, flowchart) {
     localStorage.setItem("filename", filename);
@@ -112,7 +93,7 @@ export function setLocalFlowchartDefault() {
 /**
  * Gets the current flowchart filename, including default.
  * 
- * @returns the filename string
+ * @returns the filename string.
  */
 export function getCurrentFlowchartFilename() {
     const templateSelectValue = templateSelect.value;
@@ -128,7 +109,7 @@ export function getCurrentFlowchartFilename() {
 /**
  *  Gets a JSON object of the current displayed flowchart.
  * 
- * @returns the JSON flowchart object
+ * @returns the JSON flowchart object.
  */
 export function generateObjectFromFlowchart() {
     const transfer = [];
@@ -142,6 +123,7 @@ export function generateObjectFromFlowchart() {
     });
 
     // Process remaining classes
+    const academicYearCount = single.getAcademicYearCount();
     for (let i = 1; i <= academicYearCount; i++) {
         const year = [];
         const yearDiv = document.getElementById(`year-block-${i}`);
@@ -175,7 +157,7 @@ export function generateObjectFromFlowchart() {
 /**
  * Turns the given course div back into an object for flowchart downloading.
  * 
- * @param {*} courseDiv - the given course Div
+ * @param {*} courseDiv - the given course Div.
  */
 function processCourse(courseDiv) {
     let course = {};
@@ -325,11 +307,11 @@ function processCourse(courseDiv) {
  * Populates the flowchart body with the given year information.
  * It also updates the academic year count.
  * 
- * @param {*} years - A list containing all course information for all academic years
+ * @param {*} years - A list containing all course information for all academic years.
  */
 export function fillFlowchartYears(years) {
-    years.forEach(yearInfo => {
-        const [yearDiv, yearDividerDiv] = createYear(yearInfo, ++academicYearCount);
+    years.forEach((yearInfo, index) => {
+        const [yearDiv, yearDividerDiv] = createYear(yearInfo, index + 1);
         flowchartBody.append(yearDiv);
         flowchartBody.append(yearDividerDiv);
     });
@@ -338,9 +320,9 @@ export function fillFlowchartYears(years) {
 /**
  * Creates a new year div based on the year information from the flowchart file.
  * 
- * @param {*} yearInfo - The object containing the semester objects
- * @param {int} yearCount - The current number of academic years
- * @returns a list containing the year div and year divider div
+ * @param {*} yearInfo - The object containing the semester objects.
+ * @param {int} yearCount - The current number of academic years.
+ * @returns a list containing the year div and year divider div.
  */
 function createYear(yearInfo, yearCount) {
     const yearDiv = document.createElement("div");
@@ -350,7 +332,7 @@ function createYear(yearInfo, yearCount) {
     const yearTextDiv = document.createElement("div");
     yearTextDiv.id = `year-text-${yearCount}`
     yearTextDiv.className = "year-text";
-    yearTextDiv.textContent = yearCount <= 100 ? `${years[yearCount - 1]} Year` : `#${yearCount} Year`;
+    yearTextDiv.textContent = yearCount <= 100 ? `${single.years[yearCount - 1]} Year` : `#${yearCount} Year`;
     yearDiv.append(yearTextDiv);
 
     const yearBlockDiv = document.createElement("div");
@@ -358,7 +340,7 @@ function createYear(yearInfo, yearCount) {
     yearBlockDiv.className = "year-block";
     yearDiv.append(yearBlockDiv);
 
-    semesters.forEach((term, index) => {
+    single.semesters.forEach((term, index) => {
         const semesterDiv = createSemester(yearInfo[index], term, yearCount);
         yearBlockDiv.append(semesterDiv);
     });
@@ -372,10 +354,10 @@ function createYear(yearInfo, yearCount) {
 /**
  * Creates a new semester div based on the semester information from the flowchart file.
  * 
- * @param {*} semesterInfo - The object containing the course objects
- * @param {*} term - The "Fall", "Spring", or "Summer" semester term
- * @param {int} yearCount - The current number of academic years
- * @returns the semester div
+ * @param {*} semesterInfo - The object containing the course objects.
+ * @param {*} term - The "fall", "spring", or "summer" semester term.
+ * @param {int} yearCount - The current number of academic years.
+ * @returns the semester div.
  */
 function createSemester(semesterInfo, term, yearCount) {
     const semesterDiv = document.createElement("div");
@@ -394,8 +376,8 @@ function createSemester(semesterInfo, term, yearCount) {
 /**
  * Creates a new course div based on the course information from the flowchart file.
  * 
- * @param {*} courseInfo - The object containing the course information
- * @returns the course div
+ * @param {*} courseInfo - The object containing the course information.
+ * @returns the course div.
  */
 export function createCourse(courseInfo) {
     // Create course div
@@ -436,7 +418,7 @@ export function createCourse(courseInfo) {
     if (validHyperChildId) courseDiv.dataset.courseHyperChildId = courseHyperChildId;
     if (validExoticId) courseDiv.dataset.courseExoticId = courseExoticId;
 
-    // Add everything to the course divs
+    // Add everything to the course div
     switch (courseType) {
         case "co-op-required": {
             courseDiv.className = "co-op";
@@ -681,7 +663,17 @@ export function createCourse(courseInfo) {
     checkbox.addEventListener("change", () => setLocalFlowchartDefault());
 
     // Adds an event listener to display the class information pop-up
-    courseDiv.addEventListener("click", (event) => popup.displayCoursePopup(event.target));
+    courseDiv.addEventListener("click", (event) => popup.displayCourseDetailPopup(event.target));
+
+    // Adds an event listener to remove a course
+    courseDiv.addEventListener('contextmenu', function(event) {
+        event.preventDefault();
+        const remove = confirm("Are you absolutely sure you want to delete this course? This action cannot be undone!");
+        if (remove) {
+            courseDiv.remove();
+            setLocalFlowchartDefault();
+        }
+    });
 
     return courseDiv;
 }
@@ -690,7 +682,7 @@ export function createCourse(courseInfo) {
  * Creates an input element that can be used in courses.
  * 
  * @param {string} savedCourse - the possible current class previously chosen for the input.
- * @returns the input object
+ * @returns the input object.
  */
 function createCourseInput(savedCourse) {
     // Creates the class input
@@ -702,6 +694,21 @@ function createCourseInput(savedCourse) {
         maxLength: 9
     });
 
+    // Adds event listeners
+    bindCourseInput(input, true);
+
+    // Sets the current class if possible
+    if (single.courseRegex.test(savedCourse)) input.value = savedCourse;
+    return input;
+}
+
+/**
+ * Binds an input element to a multitude of event listeners.
+ * 
+ * @param {*} input - the HTML input object.
+ * @param {boolean} flag - the flag to indicate if the flowchart should be saved on success.
+ */
+export function bindCourseInput(input, flag) {
     // Ensures any letters given are uppercase
     input.addEventListener("input", () => input.value = input.value.toUpperCase());
 
@@ -720,18 +727,14 @@ function createCourseInput(savedCourse) {
     // Ensures a valid string is saved
     input.addEventListener("blur", (event) => {
         const currentValue = event.target.value;
-        if (currentValue && !popup.courseRegex.test(currentValue)) {
+        if (currentValue && !single.courseRegex.test(currentValue)) {
             alert("Format must be in ABCD-123, ABCD-123H, or blank!");
             setTimeout(() => input.focus(), 0); // Prevents alert loop
-        } else {
+        } else if (flag) {
             // Saves the current flowchart to local storage
             setLocalFlowchartDefault();
         }
     });
-
-    // Sets the current class if possible
-    if (popup.courseRegex.test(savedCourse)) input.value = savedCourse;
-    return input;
 }
 
 /**
@@ -755,8 +758,8 @@ export function initializeExotic() {
 /**
  * Reveals and hides specific course divs if they are linked the hyper ids.
  * 
- * @param {int} hyperParentId - the id of the parent option div
- * @param {int} hyperChildId - the id that matches an option of the parent option div
+ * @param {int} hyperParentId - the id of the parent option div.
+ * @param {int} hyperChildId - the id that matches an option of the parent option div.
  */
 function updateHyperCourseDivs(hyperParentId, hyperChildId) {
     if (Number.isInteger(hyperParentId) && Number.isInteger(hyperChildId)) {
@@ -774,8 +777,8 @@ function updateHyperCourseDivs(hyperParentId, hyperChildId) {
 /**
  * Updates all related exotic dropdowns to the same index or hides them if they don't exists.
  * 
- * @param {int} exoticId - the id of the parent option div
- * @param {int} selectedIndex - the current selected index
+ * @param {int} exoticId - the id of the parent option div.
+ * @param {int} selectedIndex - the current selected index.
  */
 function updateExoticCourseDivs(exoticId, selectedIndex) {
     if (Number.isInteger(exoticId) && Number.isInteger(selectedIndex)) {
