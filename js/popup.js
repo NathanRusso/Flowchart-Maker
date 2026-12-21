@@ -5,6 +5,7 @@
 //------------------------------ IMPORTS BELOW ------------------------------//
 
 import * as match from "/js/match.js";
+import * as single from "/js/single.js";
 
 //------------------------------ DATA BELOW ------------------------------//
 
@@ -26,7 +27,6 @@ const courseDetailPopupPrerequisites = document.getElementById("courseDetailPopu
 const courseDetailPopupOffered = document.getElementById("courseDetailPopupOfferedContent");
 const courseDetailPopupContact = document.getElementById("courseDetailPopupContactContent");
 
-export const courseRegex = /^[A-Z]{4}-[0-9]{1,3}H?$/;
 let courseInformationCache = {}     // A mapping of courses to their database information
 
 //------------------------------ EVENT LISTENERS BELOW ------------------------------//
@@ -227,7 +227,7 @@ function createCourseFromPopup() {
             // Ensures a valid string is saved
             input.addEventListener("blur", (event) => {
                 const currentValue = event.target.value;
-                if (currentValue && !courseRegex.test(currentValue)) {
+                if (currentValue && !single.courseRegex.test(currentValue)) {
                     alert("Format must be in ABCD-123, ABCD-123H, or blank!");
                     setTimeout(() => input.focus(), 0); // Prevents alert loop
                 } else {
@@ -237,7 +237,7 @@ function createCourseFromPopup() {
             });
 
             // Sets the current class if possible
-            if (courseRegex.test(courseCode)) input.value = courseCode;
+            if (single.courseRegex.test(courseCode)) input.value = courseCode;
 
             // Sets the border color and adds the label and input to the course div
             courseDiv.style.borderColor = match.getAttributeColor(courseAttribute);
@@ -319,7 +319,7 @@ export function displayCourseDetailPopup(target) {
         }
         case "class-input": {
             const currentInputValue = courseChildren[1].value;
-            if (!currentInputValue || !courseRegex.test(currentInputValue)) {
+            if (!currentInputValue || !single.courseRegex.test(currentInputValue)) {
                 alert("Cannot find course information. Format must be in ABCD-123, ABCD-123H, or blank!");
                 return;
             }
@@ -338,7 +338,7 @@ export function displayCourseDetailPopup(target) {
                 courseNumber = courseSelectedDataset.optionNumber;
             } else {
                 const currentInputValue = courseChildren[2].value;
-                if (!currentInputValue || !courseRegex.test(currentInputValue)) {
+                if (!currentInputValue || !single.courseRegex.test(currentInputValue)) {
                     alert("Cannot find course information. Format must be in ABCD-123, ABCD-123H, or blank!");
                     return;
                 }

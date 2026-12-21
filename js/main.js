@@ -4,10 +4,10 @@
 
 //------------------------------ IMPORTS BELOW ------------------------------//
 
-import * as single from "/js/single.js";
-import * as match from "/js/match.js";
 import * as load from "/js/load.js";
+import * as match from "/js/match.js";
 import * as popup from "/js/popup.js";
+import * as single from "/js/single.js";
 
 //------------------------------ DATA BELOW ------------------------------//
 

@@ -4,9 +4,9 @@
 
 //------------------------------ IMPORTS BELOW ------------------------------//
 
-import * as single from "/js/single.js";
 import * as match from "/js/match.js";
 import * as popup from "/js/popup.js";
+import * as single from "/js/single.js";
 
 //------------------------------ DATA BELOW ------------------------------//
 
@@ -698,7 +698,7 @@ function createCourseInput(savedCourse) {
     bindCourseInput(input, true);
 
     // Sets the current class if possible
-    if (popup.courseRegex.test(savedCourse)) input.value = savedCourse;
+    if (single.courseRegex.test(savedCourse)) input.value = savedCourse;
     return input;
 }
 
@@ -727,7 +727,7 @@ export function bindCourseInput(input, flag) {
     // Ensures a valid string is saved
     input.addEventListener("blur", (event) => {
         const currentValue = event.target.value;
-        if (currentValue && !popup.courseRegex.test(currentValue)) {
+        if (currentValue && !single.courseRegex.test(currentValue)) {
             alert("Format must be in ABCD-123, ABCD-123H, or blank!");
             setTimeout(() => input.focus(), 0); // Prevents alert loop
         } else if (flag) {

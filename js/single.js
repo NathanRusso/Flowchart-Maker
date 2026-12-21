@@ -6,6 +6,8 @@
 
 const flowchartBody = document.getElementById("flowchartBody");
 
+export const courseRegex = /^[A-Z]{4}-[0-9]{1,3}H?$/;
+
 //------------------------------ FUNCTIONS BELOW ------------------------------//
 
 /**
