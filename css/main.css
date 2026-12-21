@@ -94,8 +94,9 @@
     overscroll-behavior: contain;
     top: 50%;
     left: 25%;
-    width: 60vw;
-    height: 60vh;
+    width: 55vw;
+    min-height: 0;
+    max-height: 80vh;
     transform: translateY(-50%);    /* Moves popup back up 50% of its height */
     border: 5px solid var(--text-color);
     border-radius: 5px;
@@ -109,7 +110,7 @@
 }
 
 #courseCreationPopupHead {
-    height: calc(15% - 10px);
+    height: calc(20% - 10px);
     margin: 5px;
 }
 
@@ -126,20 +127,22 @@
 }
 
 #courseCreationPopupTypeSelect {
+    max-width: calc(100% - 10px);
     background-color: var(--text-color);
 }
 
 #courseCreationPopupAttributeSelect {
+    max-width: calc(100% - 10px);
     background-color: var(--text-color);
 }
 
 #courseCreationPopupCodeInput {
-    width: 100px;
+    max-width: calc(100% - 10px);
     background-color: var(--text-color);
 }
 
 #courseCreationPopupNameInput {
-    width: 50%;
+    max-width: calc(100% - 10px);
     background-color: var(--text-color);
 }
 
@@ -147,16 +150,18 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    height: calc(15% - 10px);
+    height: calc(10% - 10px);
     margin: 5px;
 }
 
 #courseCreationPopupConfirmButton {
     margin-bottom: 0;
+    color: var(--background-color);
     background-color: var(--text-color);
 }
 
 #courseCreationPopupConfirmButton:hover {
+    color: var(--text-color);
     background-color: var(--check-color);
 }
 
@@ -249,7 +254,7 @@
     margin: 5px auto;
 }
 
-.semester[data-term="Fall"], .semester[data-term="Spring"] {
+.semester[data-term="fall"], .semester[data-term="spring"] {
     padding-bottom: 5px;
     border-bottom: 1px solid var(--divider-color);
 }

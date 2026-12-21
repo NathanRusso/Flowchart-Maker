@@ -255,6 +255,8 @@ function createCourseFromPopup() {
     });
     courseDiv.append(checkbox); // Must come after text content assignment
 
+    // TODO IT HAS NO ACCESS TO THIS
+
     // Saves the current flowchart to local storage on change
     checkbox.addEventListener("change", () => setLocalFlowchartDefault());
 
@@ -266,6 +268,12 @@ function createCourseFromPopup() {
 
     // Hide the course creation popup
     hideCoursePopupQuick(courseCreationPopup);
+
+    // Resets the data in the fields
+    courseCreationPopupTypeSelect.selectedIndex = 0;
+    courseCreationPopupAttributeSelect.selectedIndex = 0;
+    courseCreationPopupCodeInput.value = "";
+    courseCreationPopupNameInput.value = "";
 }
 
 /**
@@ -279,7 +287,7 @@ function addCourseFromPopupToFlowchart(courseDiv) {
         const semesterDiv = document.getElementById("transfer");
         semesterDiv.append(courseDiv)
     } else {
-        const semesterDiv = document.getElementById(`Summer-${lastYear}`);
+        const semesterDiv = document.getElementById(`summer-${lastYear}`);
         semesterDiv.append(courseDiv);
     }
 }

@@ -21,7 +21,7 @@ export const years = [
   "Eighty-First", "Eighty-Second", "Eighty-Third", "Eighty-Fourth", "Eighty-Fifth", "Eighty-Sixth", "Eighty-Seventh", "Eighty-Eighth", "Eighty-Ninth", "Ninetieth",
   "Ninety-First", "Ninety-Second", "Ninety-Third", "Ninety-Fourth", "Ninety-Fifth", "Ninety-Sixth", "Ninety-Seventh", "Ninety-Eighth", "Ninety-Ninth", "One Hundredth"
 ];
-export const semesters = ["Fall", "Spring", "Summer"];
+export const semesters = ["fall", "spring", "summer"];
 
 export const flowchartBody = document.getElementById("flowchartBody");
 export const templateSelect = document.getElementById("templateSelect");
@@ -373,7 +373,7 @@ function createYear(yearInfo, yearCount) {
  * Creates a new semester div based on the semester information from the flowchart file.
  * 
  * @param {*} semesterInfo - The object containing the course objects
- * @param {*} term - The "Fall", "Spring", or "Summer" semester term
+ * @param {*} term - The "fall", "spring", or "summer" semester term
  * @param {int} yearCount - The current number of academic years
  * @returns the semester div
  */
