@@ -16,6 +16,7 @@ const defaultTitle = "GCCIS Flowcharts";
 let transferSection = false;    // Whether or not the transfer section is visible
 
 const pageTitle = document.getElementById("pageTitle");
+const templateSelect = document.getElementById("templateSelect");
 const yearSelect = document.getElementById("yearSelect");
 const fileInput = document.getElementById("fileInput");
 const uploadFlowchartButton = document.getElementById("uploadFlowchartButton");
@@ -29,16 +30,19 @@ const hideTransferButton = document.getElementById("hideTransferButton");
 const showCheckboxesButton = document.getElementById("showCheckboxesButton");
 const hideCheckboxesButton = document.getElementById("hideCheckboxesButton");
 
+const flowchartBody = document.getElementById("flowchartBody");
+const transferDiv = document.getElementById("transfer");
 const transferYearDiv = document.getElementById("year-0");
 const transferDividerDiv = document.getElementById("year-divider-0");
+const flowchartNotesTitle = document.getElementById("flowchartNotesTitle");
+const flowchartNotesList = document.getElementById("flowchartNotesList");
 const allCheckboxes = document.getElementsByName("courseCheckbox");
 
-const flowchartNotesTitle = document.getElementById("flowchartNotesTitle");
 
 //------------------------------ EVENT LISTENERS BELOW ------------------------------//
 
 yearSelect.addEventListener("change", (event) => updateTemplateFlowcharts(event.target.value));
-load.templateSelect.addEventListener("change", (event) => getTemplateFlowchart(event.target.value));
+templateSelect.addEventListener("change", (event) => getTemplateFlowchart(event.target.value));
 fileInput.addEventListener("change", (event) => processUploadedFile(event.target.files[0]));
 uploadFlowchartButton.addEventListener("click", () => fileInput.click());
 downloadFlowchartButton.addEventListener("click", downloadFlowchart);
@@ -53,7 +57,7 @@ hideCheckboxesButton.addEventListener("click", hideCheckboxes);
 
 //------------------------------ INITIALIZATION BELOW ------------------------------//
 
-load.makeSortable(load.transferDiv);
+load.makeSortable(transferDiv);
 
 // Fill the template dropdown with flowcharts from the current year
 updateTemplateFlowcharts(yearSelect.value);
@@ -83,14 +87,14 @@ function displayLocalFlowchart() {
  * @param {string} year - the selected year to view templates form.
  */
 async function updateTemplateFlowcharts(year) {
-    load.templateSelect.innerHTML = "";     // Clears the dropdown options
+    templateSelect.innerHTML = "";     // Clears the dropdown options
 
     // Adds back the empty option
     const emptyOption = Object.assign(document.createElement("option"), {
         textContent: "Choose Template",
         value: "",
     });
-    load.templateSelect.append(emptyOption);
+    templateSelect.append(emptyOption);
 
     // Gets the template file names
     const response = await fetch(`/json/templates/${year}/`);
@@ -119,7 +123,7 @@ async function updateTemplateFlowcharts(year) {
     });
 
     // Adds all outGroups to the dropdown
-    load.templateSelect.append(...Object.values(outGroups));
+    templateSelect.append(...Object.values(outGroups));
 }
 
 /**
@@ -192,7 +196,7 @@ function generateFlowchartFromObject(filename, object, resetChoose, resetUpload)
 function fillFlowchartTransferYear(transferInfo) {
     transferInfo.forEach(courseInfo => {
         const courseDiv = load.createCourse(courseInfo);
-        load.transferDiv.append(courseDiv);
+        transferDiv.append(courseDiv);
     });
     if (transferInfo.length > 0) showTransferSection();
 }
@@ -206,12 +210,12 @@ function fillFlowchartNotes(notesInfo) {
     if (notesInfo.length == 0) {
         const noteItem = document.createElement("li");
         noteItem.innerHTML = "This flowchart has no saved notes. Edit this note to add your own.";
-        load.flowchartNotesList.append(noteItem);
+        flowchartNotesList.append(noteItem);
     } else {
         notesInfo.forEach(note => {
             const noteItem = document.createElement("li");
             noteItem.innerHTML = note;
-            load.flowchartNotesList.append(noteItem);
+            flowchartNotesList.append(noteItem);
         });
     }
 }
@@ -254,15 +258,15 @@ function clearFlowchart(title, resetChoose, resetUpload) {
     // Displays or hides the "Flowchart Notes" section and removes its text content
     if (resetChoose && resetUpload) {
         flowchartNotesTitle.style.display = "None";
-        load.flowchartNotesList.style.display = "None";
+        flowchartNotesList.style.display = "None";
     } else {
         flowchartNotesTitle.style.display = "Block";
-        load.flowchartNotesList.style.display = "Block";
+        flowchartNotesList.style.display = "Block";
     }
-    load.flowchartNotesList.textContent = "";
+    flowchartNotesList.textContent = "";
 
     // Resets the "Choose Template" selector to the 1st option
-    if (resetChoose) load.templateSelect.selectedIndex = 0;
+    if (resetChoose) templateSelect.selectedIndex = 0;
 
     // Resets the uploaded filename
     if (resetUpload) load.setUploadedFilename(null);
@@ -272,7 +276,7 @@ function clearFlowchart(title, resetChoose, resetUpload) {
 
     // Hides the "Transfer" section and removes its courses
     hideTransferSection();
-    load.transferDiv.replaceChildren();
+    transferDiv.replaceChildren();
 
     // Removes all years, semesters, and courses, and resets the academic year count
     const academicYearCount = single.getAcademicYearCount();
@@ -312,12 +316,12 @@ function pushYear() {
         load.makeSortable(semesterDiv);
         yearBlockDiv.append(semesterDiv);
     });
-    load.flowchartBody.append(yearDiv);
+    flowchartBody.append(yearDiv);
 
     const yearDividerDiv = document.createElement("div");
     yearDividerDiv.id = `year-divider-${newYearCount}`
     yearDividerDiv.className = "year-divider";
-    load.flowchartBody.append(yearDividerDiv);
+    flowchartBody.append(yearDividerDiv);
 
     // Saves the current flowchart to local storage.
     load.setLocalFlowchartDefault();

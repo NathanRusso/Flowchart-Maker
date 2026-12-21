@@ -10,10 +10,10 @@ import * as single from "/js/single.js";
 
 //------------------------------ DATA BELOW ------------------------------//
 
-export const flowchartBody = document.getElementById("flowchartBody");
-export const templateSelect = document.getElementById("templateSelect");
-export const transferDiv = document.getElementById("transfer");
-export const flowchartNotesList = document.getElementById("flowchartNotesList");
+const flowchartBody = document.getElementById("flowchartBody");
+const templateSelect = document.getElementById("templateSelect");
+const transferDiv = document.getElementById("transfer");
+const flowchartNotesList = document.getElementById("flowchartNotesList");
 
 let uploadedFilename = null;            // The filename of the uploaded file
 let hyperDictionary = {}                // A mapping of hyperParentIds to hyperChildIds to their courseDivs
