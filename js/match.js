@@ -8,8 +8,8 @@
 /**
  * Gets a formatted pathway and its group to display in the template dropdown.
  * 
- * @param {string} pathway - the pathway code at the start of templates 
- * @returns the formatted pathway string and group if there is a match; otherwise [null, null]
+ * @param {string} pathway - the pathway code at the start of templates.
+ * @returns the formatted pathway string and group if there is a match; otherwise [null, null].
  */
 export function getDisplayPathwayAndGroup(pathway) {
     return PATHWAY_GROUP_MAP[pathway] || [null, null];
@@ -18,8 +18,8 @@ export function getDisplayPathwayAndGroup(pathway) {
 /**
  * Gets the class border color based on its discipline.
  * 
- * @param {string} discipline - the string discipline
- * @returns the string HTML/CSS color
+ * @param {string} discipline - the string discipline.
+ * @returns the string HTML/CSS color.
  */
 export function getDisciplineColor(discipline) {
     return DISCIPLINE_COLORS_MAP[discipline] || "var(--text-color)";
@@ -28,8 +28,8 @@ export function getDisciplineColor(discipline) {
 /**
  * Gets the class border color based on its attribute.
  * 
- * @param {string} attribute - the string attribute
- * @returns the string HTML/CSS color
+ * @param {string} attribute - the string attribute.
+ * @returns the string HTML/CSS color.
  */
 export function getAttributeColor(attribute) {
     if (typeof attribute !== "string") return "var(--text-color)";

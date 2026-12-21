@@ -1,5 +1,5 @@
 /**
- * This file handles all logic for the course popup, including its database call.
+ * This file handles logic for the course creation and detail popups.
  */
 
 //------------------------------ IMPORTS BELOW ------------------------------//
@@ -295,7 +295,7 @@ function addCourseFromPopupToFlowchart(courseDiv) {
 /**
  * Queries the database for course information and displays its popup.
  * 
- * @param {*} target - the courseDiv event target
+ * @param {*} target - the courseDiv event target.
  */
 export function displayCourseDetailPopup(target) {
     const tagName = target.tagName;
