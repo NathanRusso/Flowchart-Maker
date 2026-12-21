@@ -277,6 +277,16 @@ function createCourseFromPopup() {
     // Adds an event listener to display the class information pop-up
     courseDiv.addEventListener("click", (event) => displayCourseDetailPopup(event.target));
 
+    // Adds an event listener to remove a course
+    courseDiv.addEventListener('contextmenu', function(event) {
+        event.preventDefault();
+        const remove = confirm("Are you absolutely sure you want to delete this course? This action cannot be undone!");
+        if (remove) {
+            courseDiv.remove();
+            setLocalFlowchartDefaultCallback();
+        }
+    });
+
     // Adds the new course div to the end of the flowchart
     addCourseFromPopupToFlowchart(courseDiv);
 
@@ -308,6 +318,8 @@ function addCourseFromPopupToFlowchart(courseDiv) {
         semesterDiv.append(courseDiv);
     }
 }
+
+//------------------------------ FUNCTIONS BELOW (PART 4) ------------------------------//
 
 /**
  * Queries the database for course information and displays its popup.

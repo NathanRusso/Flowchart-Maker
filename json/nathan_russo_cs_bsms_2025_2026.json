@@ -526,6 +526,13 @@
                     "number": 736,
                     "attribute": "CS Graduate Elective",
                     "completed": false
+                },
+                {
+                    "courseType": "class-input",
+                    "discipline": "WREC",
+                    "number": 37,
+                    "attribute": "Wellness Course",
+                    "completed": false
                 }
             ],
             []
