@@ -10,20 +10,6 @@ import * as single from "/js/single.js";
 
 //------------------------------ DATA BELOW ------------------------------//
 
-export const years = [
-  "First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth",
-  "Eleventh", "Twelfth", "Thirteenth", "Fourteenth", "Fifteenth", "Sixteenth", "Seventeenth", "Eighteenth", "Nineteenth", "Twentieth",
-  "Twenty-First", "Twenty-Second", "Twenty-Third", "Twenty-Fourth", "Twenty-Fifth", "Twenty-Sixth", "Twenty-Seventh", "Twenty-Eighth", "Twenty-Ninth", "Thirtieth",
-  "Thirty-First", "Thirty-Second", "Thirty-Third", "Thirty-Fourth", "Thirty-Fifth", "Thirty-Sixth", "Thirty-Seventh", "Thirty-Eighth", "Thirty-Ninth", "Fortieth",
-  "Forty-First", "Forty-Second", "Forty-Third", "Forty-Fourth", "Forty-Fifth", "Forty-Sixth", "Forty-Seventh", "Forty-Eighth", "Forty-Ninth", "Fiftieth",
-  "Fifty-First", "Fifty-Second", "Fifty-Third", "Fifty-Fourth", "Fifty-Fifth", "Fifty-Sixth", "Fifty-Seventh", "Fifty-Eighth", "Fifty-Ninth", "Sixtieth",
-  "Sixty-First", "Sixty-Second", "Sixty-Third", "Sixty-Fourth", "Sixty-Fifth", "Sixty-Sixth", "Sixty-Seventh", "Sixty-Eighth", "Sixty-Ninth", "Seventieth",
-  "Seventy-First", "Seventy-Second", "Seventy-Third", "Seventy-Fourth", "Seventy-Fifth", "Seventy-Sixth", "Seventy-Seventh", "Seventy-Eighth", "Seventy-Ninth", "Eightieth",
-  "Eighty-First", "Eighty-Second", "Eighty-Third", "Eighty-Fourth", "Eighty-Fifth", "Eighty-Sixth", "Eighty-Seventh", "Eighty-Eighth", "Eighty-Ninth", "Ninetieth",
-  "Ninety-First", "Ninety-Second", "Ninety-Third", "Ninety-Fourth", "Ninety-Fifth", "Ninety-Sixth", "Ninety-Seventh", "Ninety-Eighth", "Ninety-Ninth", "One Hundredth"
-];
-export const semesters = ["fall", "spring", "summer"];
-
 export const flowchartBody = document.getElementById("flowchartBody");
 export const templateSelect = document.getElementById("templateSelect");
 export const transferDiv = document.getElementById("transfer");
@@ -342,7 +328,7 @@ function createYear(yearInfo, yearCount) {
     const yearTextDiv = document.createElement("div");
     yearTextDiv.id = `year-text-${yearCount}`
     yearTextDiv.className = "year-text";
-    yearTextDiv.textContent = yearCount <= 100 ? `${years[yearCount - 1]} Year` : `#${yearCount} Year`;
+    yearTextDiv.textContent = yearCount <= 100 ? `${single.years[yearCount - 1]} Year` : `#${yearCount} Year`;
     yearDiv.append(yearTextDiv);
 
     const yearBlockDiv = document.createElement("div");
@@ -350,7 +336,7 @@ function createYear(yearInfo, yearCount) {
     yearBlockDiv.className = "year-block";
     yearDiv.append(yearBlockDiv);
 
-    semesters.forEach((term, index) => {
+    single.semesters.forEach((term, index) => {
         const semesterDiv = createSemester(yearInfo[index], term, yearCount);
         yearBlockDiv.append(semesterDiv);
     });

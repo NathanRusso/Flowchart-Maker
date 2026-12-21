@@ -296,7 +296,7 @@ function pushYear() {
     const yearTextDiv = document.createElement("div");
     yearTextDiv.id = `year-text-${newYearCount}`
     yearTextDiv.className = "year-text";
-    yearTextDiv.textContent = newYearCount <= 100 ? `${load.years[newYearCount - 1]} Year` : `#${newYearCount} Year`;
+    yearTextDiv.textContent = newYearCount <= 100 ? `${single.years[newYearCount - 1]} Year` : `#${newYearCount} Year`;
     yearDiv.append(yearTextDiv);
 
     const yearBlockDiv = document.createElement("div");
@@ -304,7 +304,7 @@ function pushYear() {
     yearBlockDiv.className = "year-block";
     yearDiv.append(yearBlockDiv);
 
-    load.semesters.forEach(term => {
+    single.semesters.forEach(term => {
         const semesterDiv = document.createElement("div");
         semesterDiv.id = `${term}-${newYearCount}`;
         semesterDiv.className = "semester";
