@@ -25,10 +25,6 @@
     position: relative;
 }
 
-#downloadFlowchartSelect:hover #downloadFlowchartOptions {
-    display: block;
-}
-
 #downloadFlowchartButton {
     background-color: DarkOrange;
     margin: 0;
