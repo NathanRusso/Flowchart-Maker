@@ -34,7 +34,13 @@
 
     <input id="fileInput" type="file" accept=".json, application/json" style="display: none;">
     <button id="uploadFlowchartButton" class="toolbar" type="button">Upload <i class="fa-solid fa-arrow-up"></i></button>
-    <button id="downloadFlowchartButton" class="toolbar" type="button">Download <i class="fa-solid fa-arrow-down"></i></button>
+    <div id="downloadFlowchartSelect" class="toolbar">
+        <button id="downloadFlowchartButton" class="toolbar" type="button">Download <i class="fa-solid fa-arrow-down"></i></button>
+        <div id="downloadFlowchartOptions">
+            <button id="downloadJSONButton" class="toolbar" type="button"><i class="fa-solid fa-file-code"></i> Download JSON <i class="fa-solid fa-arrow-down"></i></button>
+            <button id="downloadPDFButton" class="toolbar" type="button"><i class="fa-solid fa-file-pdf"></i> Download PDF <i class="fa-solid fa-arrow-down"></i></button>
+        </div>
+    </div>
     <button id="clearFlowchartButton" class="toolbar" type="button">Clear <i class="fa-solid fa-xmark"></i></button>
     <button id="addCourseButton" class="toolbar" type="button">Add Course <i class="fa-solid fa-plus"></i></button>
     <button id="pushYearButton" class="toolbar" type="button">Add Year <i class="fa-solid fa-plus"></i></button>

@@ -20,7 +20,36 @@
     background-color: Crimson;
 }
 
+#downloadFlowchartSelect {
+    display: inline-block;
+    position: relative;
+}
+
+#downloadFlowchartSelect:hover #downloadFlowchartOptions {
+    display: block;
+}
+
 #downloadFlowchartButton {
+    background-color: DarkOrange;
+    margin: 0;
+}
+
+#downloadFlowchartOptions {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 162%;
+    height: auto;
+    padding-top: 5px;
+    flex-direction: column;
+    z-index: 3;
+}
+
+#downloadJSONButton, #downloadPDFButton {
+    align-items: center;
+    text-align: left;
+    width: 100%;
     background-color: DarkOrange;
 }
 
@@ -75,7 +104,7 @@
     font-size: 1.2rem;
     cursor: pointer;
     position: absolute;
-    z-index: 10;
+    z-index: 6;
 }
 
 .coursePopupXButton:hover {
@@ -93,7 +122,7 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     top: 50%;
-    left: 25%;
+    left: 22.5%;
     width: 55vw;
     min-height: 0;
     max-height: 80vh;
@@ -106,7 +135,7 @@
     font-size: 0.9rem;
     overflow-wrap: break-word;
     position: fixed;
-    z-index: 4;
+    z-index: 5;
 }
 
 #courseCreationPopupHead {
@@ -188,7 +217,7 @@
     font-size: 0.9rem;
     overflow-wrap: break-word;
     position: fixed;
-    z-index: 3;
+    z-index: 4;
 }
 
 .courseDetailPopupInformation {
