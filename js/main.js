@@ -149,10 +149,11 @@ async function getTemplateFlowchart(filename) {
  * @param {*} file - the given flowchart file object.
  */
 async function processUploadedFile(file) {
-    load.setUploadedFilename(file.name);
+    const filename = file.name.replace(/\.json$/i, "");
+    load.setUploadedFilename(filename);
     const fileText = await file.text();
     const fileData = JSON.parse(fileText);
-    generateFlowchartFromObject(file.name, fileData, true, false);
+    generateFlowchartFromObject(filename, fileData, true, false);
     fileInput.value = ""; // Makes sure the same file can be uploaded in a row
 }
 
@@ -247,7 +248,7 @@ function downloadFlowchartJSON() {
     const jsonObjectUrl = URL.createObjectURL(jsonBlob);
 
     // Gets and sets the flowchart filename
-    const jsonFilename = load.getCurrentFlowchartFilename()
+    const jsonFilename = `${load.getCurrentFlowchartFilename()}.json`
 
     // Saves the current flowchart to local storage
     load.setLocalFlowchart(jsonFilename, json);
@@ -267,7 +268,12 @@ function downloadFlowchartJSON() {
  * Converts the current flowchart into a PDF file and downloads it onto your computer.
  */
 function downloadFlowchartPDF() {
-    console.log("TODO");
+    // Creates the PDF abd saves the flowchart onto your computer
+    const options = {
+        margin: 1,
+        filename: `${load.getCurrentFlowchartFilename()}.pdf`
+    }
+    html2pdf().set(options).from(flowchartBody).save()
 
     // Closes the dropdown
     downloadFlowchartOptions.style.display = "none";
