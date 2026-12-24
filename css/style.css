@@ -31,6 +31,16 @@ h2, h3, h4 {
     }
 }
 
+@keyframes fadeInEffect {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeOutEffect {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
 @media print {
     #flowchartBody {
         zoom: 70%;
@@ -66,14 +76,4 @@ h2, h3, h4 {
         appearance: none !important;
         -webkit-appearance: none !important;
     }
-}
-
-@keyframes fadeInEffect {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes fadeOutEffect {
-    from { opacity: 1; }
-    to { opacity: 0; }
 }
