@@ -271,7 +271,7 @@ function downloadFlowchartJSON() {
  */
 function downloadFlowchartPDF() {
     // Inform the user of the limitations
-    alert("This will open the print dialog. You will need to select 'Save as PDF'.");
+    alert("The print dialog will open. To download your flowchart as a PDF, select 'Save as PDF' as the destination and then click 'Save'.");
 
     // Creates the PDF and saves the flowchart onto your computer
     document.title = `${load.getCurrentFlowchartFilename()}.pdf`;
