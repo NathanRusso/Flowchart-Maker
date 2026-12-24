@@ -262,7 +262,7 @@ function downloadFlowchartJSON() {
     anchor.click();
     URL.revokeObjectURL(jsonObjectUrl);
 
-    // Closes the dropdown
+    // Closes the download dropdown
     downloadFlowchartOptions.style.display = "none";
 }
 
@@ -278,7 +278,7 @@ function downloadFlowchartPDF() {
     window.print();
     document.title = "Flowchart Maker"
 
-    // Closes the dropdown
+    // Closes the download dropdown
     downloadFlowchartOptions.style.display = "none";
 }
 
@@ -311,6 +311,9 @@ function clearFlowchart(title, resetChoose, resetUpload) {
 
     // Hides the course popups
     popup.hideCoursePopupsQuick();
+
+    // Closes the download dropdown
+    downloadFlowchartOptions.style.display = "none";
 
     // Hides the "Transfer" section and removes its courses
     hideTransferSection();
