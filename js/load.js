@@ -98,11 +98,11 @@ export function setLocalFlowchartDefault() {
 export function getCurrentFlowchartFilename() {
     const templateSelectValue = templateSelect.value;
     if (templateSelectValue) {
-        return templateSelectValue;
+        return templateSelectValue.replace(/\.json$/i, "");
     } else if (uploadedFilename) {
         return uploadedFilename;
     } else {
-        return "template.json";
+        return "template";
     }
 }
 

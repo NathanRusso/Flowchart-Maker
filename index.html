@@ -34,7 +34,13 @@
 
     <input id="fileInput" type="file" accept=".json, application/json" style="display: none;">
     <button id="uploadFlowchartButton" class="toolbar" type="button">Upload <i class="fa-solid fa-arrow-up"></i></button>
-    <button id="downloadFlowchartButton" class="toolbar" type="button">Download <i class="fa-solid fa-arrow-down"></i></button>
+    <div id="downloadFlowchartSelect" class="toolbar">
+        <button id="downloadFlowchartButton" class="toolbar" type="button">Download <i class="fa-solid fa-arrow-down"></i></button>
+        <div id="downloadFlowchartOptions">
+            <button id="downloadJSONButton" class="toolbar" type="button"><i class="fa-solid fa-file-code"></i> Download JSON <i class="fa-solid fa-arrow-down"></i></button>
+            <button id="downloadPDFButton" class="toolbar" type="button"><i class="fa-solid fa-file-pdf"></i> Download PDF <i class="fa-solid fa-arrow-down"></i></button>
+        </div>
+    </div>
     <button id="clearFlowchartButton" class="toolbar" type="button">Clear <i class="fa-solid fa-xmark"></i></button>
     <button id="addCourseButton" class="toolbar" type="button">Add Course <i class="fa-solid fa-plus"></i></button>
     <button id="pushYearButton" class="toolbar" type="button">Add Year <i class="fa-solid fa-plus"></i></button>
@@ -132,13 +138,13 @@
         <div id="year-divider-0" class="year-divider" style="display: none;"></div>
     </div>
 
-    <h2 id="functionalityNotesTitle">How It Works</h2>
-    <ul id="functionalityNotesList">
+    <h2 id="functionalityNotesTitle" print-block>How It Works</h2>
+    <ul id="functionalityNotesList" print-block>
         <li>Select a GCCIS degree template to load a prebuilt flowchart.</li>
         <li>Drag and drop courses between semesters to match your academic plan.</li>
         <li>Fill elective and course option slots using the provided text boxes and dropdown menus.</li>
         <li>Add or remove years and manage transfer courses as needed.</li>
-        <li>Save your flowchart locally and reload it later to continue editing.</li>
+        <li>Save your flowchart locally as a JSON file and reload it later to continue editing.</li>
         <li>Left-click on a course to view its credits, description, prerequisites, and more.</li>
         <li>Right-click on a course to delete it.</li>
         <li>For a more in-depth explanation, visit the <a href="/about.html">About</a> page.</li>
@@ -147,8 +153,8 @@
     <h2 id="flowchartNotesTitle">Flowchart Notes</h2>
     <ul id="flowchartNotesList" contenteditable="true"></ul>
 
-    <h2>Disclaimer</h2>
-    <ul>
+    <h2 print-block>Disclaimer</h2>
+    <ul print-block>
         <li>This is <strong>NOT</strong> an official RIT website!</li>
         <li>For all official information about degree requirements, refer to your Academic Advising Report in SIS and/or talk to your advisor!</li>
     </ul>

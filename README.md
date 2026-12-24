@@ -47,8 +47,8 @@ Each flowchart is divided into sections by year. Each year has 3 blocks inside o
 ### Buttons and Dropdowns
 1. **Select Year** - A dropdown to dictate the academic year version for any chosen template flowchart
 2. **Choose Template** - A dropdown with all [available templates](#current-templates-available) that will load prebuilt flowcharts
-3. **Upload** - A button that allows you to upload a downloaded flowchart from your device
-4. **Download** - A button that downloads the current flowchart to your device
+3. **Upload** - A button that allows you to upload a downloaded JSON flowchart from your device
+4. **Download** - A button that downloads the current flowchart to your device as a JSON or PDF file
 5. **Clear** - A button that wipes the current flowchart visually while keeping it in local storage, reverting the view back to its default state
 6. **Add Course** - A button that displays a course creation popup, allowing you to customize a new course and add it to the end of the template.
 7. **Add Year** - A button that adds a year section below the lowest year section

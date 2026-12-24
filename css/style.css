@@ -24,13 +24,6 @@ h2, h3, h4 {
     scroll-margin-top: 20px;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --text-color: #DBDEE1;
-        --background-color: #1E1F22;
-    }
-}
-
 @keyframes fadeInEffect {
     from { opacity: 0; }
     to { opacity: 1; }
@@ -39,4 +32,48 @@ h2, h3, h4 {
 @keyframes fadeOutEffect {
     from { opacity: 1; }
     to { opacity: 0; }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text-color: #DBDEE1;
+        --background-color: #1E1F22;
+    }
+}
+
+@media print {
+    #flowchartBody {
+        zoom: 70%;
+    }
+
+    #pageTitle, #flowchartNotesTitle, #flowchartNotesList {
+        zoom: 90%;
+    }
+
+    /* Blocks these elements from being printed */
+    [print-block], .toolbar {
+        display: none !important;
+    }
+
+    /* Blocks any of the placeholder text from being printed */
+    input::placeholder, textarea::placeholder {
+        color: transparent !important;
+    }
+
+    /* Makes sure the year dividers persist */
+    .year-divider {
+        display: block !important;
+        height: 15px !important;
+        min-height: 15px !important;
+        margin: 5px 0 !important;
+        background-color: var(--divider-color) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Removes the dropdown arrow for any <select> */
+    select {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+    }
 }

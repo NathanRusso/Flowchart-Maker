@@ -21,6 +21,9 @@ const yearSelect = document.getElementById("yearSelect");
 const fileInput = document.getElementById("fileInput");
 const uploadFlowchartButton = document.getElementById("uploadFlowchartButton");
 const downloadFlowchartButton = document.getElementById("downloadFlowchartButton");
+const downloadFlowchartOptions = document.getElementById("downloadFlowchartOptions");
+const downloadJSONButton = document.getElementById("downloadJSONButton");
+const downloadPDFButton = document.getElementById("downloadPDFButton");
 const clearFlowchartButton = document.getElementById("clearFlowchartButton");
 const addCourseButton = document.getElementById("addCourseButton");
 const pushYearButton = document.getElementById("pushYearButton");
@@ -45,7 +48,9 @@ yearSelect.addEventListener("change", (event) => updateTemplateFlowcharts(event.
 templateSelect.addEventListener("change", (event) => getTemplateFlowchart(event.target.value));
 fileInput.addEventListener("change", (event) => processUploadedFile(event.target.files[0]));
 uploadFlowchartButton.addEventListener("click", () => fileInput.click());
-downloadFlowchartButton.addEventListener("click", downloadFlowchart);
+downloadFlowchartButton.addEventListener("click", displayDownloadDropdownSwap)
+downloadJSONButton.addEventListener("click", downloadFlowchartJSON);
+downloadPDFButton.addEventListener("click", downloadFlowchartPDF);
 clearFlowchartButton.addEventListener("click", () => clearFlowchart(defaultTitle, true, true));
 addCourseButton.addEventListener("click", popup.displayCourseCreationPopup)
 pushYearButton.addEventListener("click", pushYear);
@@ -135,7 +140,8 @@ async function getTemplateFlowchart(filename) {
     if (!filename) { pageTitle.textContent = defaultTitle; return; };
     const year = yearSelect.value;
     const template  = (await import(`/json/templates/${year}/${filename}`, { with: { type: "json" } })).default;
-    generateFlowchartFromObject(filename, template, false, true);
+    const filenameFormatted = filename.replace(/\.json$/i, "");
+    generateFlowchartFromObject(filenameFormatted, template, false, true);
 }
 
 /**
@@ -144,10 +150,11 @@ async function getTemplateFlowchart(filename) {
  * @param {*} file - the given flowchart file object.
  */
 async function processUploadedFile(file) {
-    load.setUploadedFilename(file.name);
+    const filenameFormatted = file.name.replace(/\.json$/i, "");
+    load.setUploadedFilename(filenameFormatted);
     const fileText = await file.text();
     const fileData = JSON.parse(fileText);
-    generateFlowchartFromObject(file.name, fileData, true, false);
+    generateFlowchartFromObject(filenameFormatted, fileData, true, false);
     fileInput.value = ""; // Makes sure the same file can be uploaded in a row
 }
 
@@ -221,9 +228,20 @@ function fillFlowchartNotes(notesInfo) {
 }
 
 /**
+ * Displays the download dropdown if hidden and vice-versa.
+ */
+function displayDownloadDropdownSwap() {
+    if (getComputedStyle(downloadFlowchartOptions).display === "none") {
+        downloadFlowchartOptions.style.display = "block";
+    } else {
+        downloadFlowchartOptions.style.display = "none";
+    }
+}
+
+/**
  * Converts the current flowchart into a JSON file and downloads it onto your computer.
  */
-function downloadFlowchart() {
+function downloadFlowchartJSON() {
     // Creates the JSON object and converts it into the necessary format
     const json = load.generateObjectFromFlowchart()
     const jsonString = JSON.stringify(json);
@@ -231,7 +249,8 @@ function downloadFlowchart() {
     const jsonObjectUrl = URL.createObjectURL(jsonBlob);
 
     // Gets and sets the flowchart filename
-    const jsonFilename = load.getCurrentFlowchartFilename()
+    const jsonFilename = load.getCurrentFlowchartFilename();
+    const jsonFilenameFormatted = `${jsonFilename}.json`;
 
     // Saves the current flowchart to local storage
     load.setLocalFlowchart(jsonFilename, json);
@@ -239,9 +258,28 @@ function downloadFlowchart() {
     // Saves the flowchart onto your computer
     const anchor = document.createElement("a");
     anchor.href = jsonObjectUrl;
-    anchor.download = jsonFilename;
+    anchor.download = jsonFilenameFormatted;
     anchor.click();
     URL.revokeObjectURL(jsonObjectUrl);
+
+    // Closes the download dropdown
+    downloadFlowchartOptions.style.display = "none";
+}
+
+/**
+ * Converts the current flowchart into a PDF file and downloads it onto your computer.
+ */
+function downloadFlowchartPDF() {
+    // Inform the user of the limitations
+    alert("The print dialog will open. To download your flowchart as a PDF, select 'Save as PDF' as the destination and then click 'Save'.");
+
+    // Creates the PDF and saves the flowchart onto your computer
+    document.title = `${load.getCurrentFlowchartFilename()}.pdf`;
+    window.print();
+    document.title = "Flowchart Maker"
+
+    // Closes the download dropdown
+    downloadFlowchartOptions.style.display = "none";
 }
 
 /**
@@ -257,11 +295,11 @@ function clearFlowchart(title, resetChoose, resetUpload) {
 
     // Displays or hides the "Flowchart Notes" section and removes its text content
     if (resetChoose && resetUpload) {
-        flowchartNotesTitle.style.display = "None";
-        flowchartNotesList.style.display = "None";
+        flowchartNotesTitle.style.display = "none";
+        flowchartNotesList.style.display = "none";
     } else {
-        flowchartNotesTitle.style.display = "Block";
-        flowchartNotesList.style.display = "Block";
+        flowchartNotesTitle.style.display = "block";
+        flowchartNotesList.style.display = "block";
     }
     flowchartNotesList.textContent = "";
 
@@ -273,6 +311,9 @@ function clearFlowchart(title, resetChoose, resetUpload) {
 
     // Hides the course popups
     popup.hideCoursePopupsQuick();
+
+    // Closes the download dropdown
+    downloadFlowchartOptions.style.display = "none";
 
     // Hides the "Transfer" section and removes its courses
     hideTransferSection();
