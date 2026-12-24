@@ -8,6 +8,16 @@
     font-family: inherit;
 }
 
+#themeToggleButton {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    color: var(--text-color);
+    background-color: transparent;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
 #yearSelect {
     background-color: DarkRed;
 }

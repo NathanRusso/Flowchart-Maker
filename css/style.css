@@ -1,7 +1,7 @@
 :root {
-    --text-color: Black;
+    --text-color: light-dark(Black, #DBDEE1);
     --divider-color: Grey;
-    --background-color: White;
+    --background-color: light-dark(White, #1E1F22);
     --button-text-color: White;
     --co-op-border-color: SkyBlue;
     --x-color: Crimson;
@@ -34,14 +34,12 @@ h2, h3, h4 {
     to { opacity: 0; }
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --text-color: #DBDEE1;
-        --background-color: #1E1F22;
-    }
-}
-
 @media print {
+    /* Always prints in light mode, even if dark mode was toggled on */
+    :root {
+        color-scheme: light !important;
+    }
+
     #flowchartBody {
         zoom: 70%;
     }

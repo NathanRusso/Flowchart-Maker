@@ -17,6 +17,9 @@ let transferSection = false;    // Whether or not the transfer section is visibl
 
 const pageTitle = document.getElementById("pageTitle");
 const templateSelect = document.getElementById("templateSelect");
+const themeToggleButton = document.getElementById("themeToggleButton");
+const themeToggleIcon = document.getElementById("themeToggleIcon");
+const systemDarkMode = window.matchMedia("(prefers-color-scheme: dark)");
 const yearSelect = document.getElementById("yearSelect");
 const fileInput = document.getElementById("fileInput");
 const uploadFlowchartButton = document.getElementById("uploadFlowchartButton");
@@ -44,6 +47,8 @@ const allCheckboxes = document.getElementsByName("courseCheckbox");
 
 //------------------------------ EVENT LISTENERS BELOW ------------------------------//
 
+themeToggleButton.addEventListener("click", toggleTheme);
+systemDarkMode.addEventListener("change", updateThemeIcon);
 yearSelect.addEventListener("change", (event) => updateTemplateFlowcharts(event.target.value));
 templateSelect.addEventListener("change", (event) => getTemplateFlowchart(event.target.value));
 fileInput.addEventListener("change", (event) => processUploadedFile(event.target.files[0]));
@@ -64,6 +69,9 @@ hideCheckboxesButton.addEventListener("click", hideCheckboxes);
 
 load.makeSortable(transferDiv);
 
+// Shows the icon for the current theme
+updateThemeIcon();
+
 // Fill the template dropdown with flowcharts from the current year
 updateTemplateFlowcharts(yearSelect.value);
 
@@ -74,6 +82,32 @@ displayLocalFlowchart();
 load.bindCourseInput(document.getElementById("courseCreationPopupCodeInput"), false);
 
 //------------------------------ FUNCTIONS BELOW ------------------------------//
+
+/**
+ * Gets the current theme. The system theme is used until the first swap.
+ * 
+ * @returns {string} "dark" or "light".
+ */
+function getTheme() {
+    return document.documentElement.style.colorScheme || (systemDarkMode.matches ? "dark" : "light");
+}
+
+/**
+ * Shows a sun in dark mode and a moon in light mode.
+ */
+function updateThemeIcon() {
+    themeToggleIcon.className = `fa-solid ${getTheme() === "dark" ? "fa-sun" : "fa-moon"}`;
+}
+
+/**
+ * Swaps between dark and light mode and saves the choice.
+ */
+function toggleTheme() {
+    const theme = getTheme() === "dark" ? "light" : "dark";
+    document.documentElement.style.colorScheme = theme;
+    localStorage.setItem("theme", theme);
+    updateThemeIcon();
+}
 
 /**
  * Displays the local flowchart and its filename if they exists.

@@ -12,9 +12,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/main.css">
+    <script>document.documentElement.style.colorScheme = localStorage.getItem("theme") ?? "";</script>
 </head>
 <body>
     <h1 id="pageTitle">GCCIS Flowcharts</h1>
+    <button id="themeToggleButton" class="toolbar" type="button" title="Toggle dark/light mode" aria-label="Toggle dark/light mode"><i id="themeToggleIcon" class="fa-solid fa-moon"></i></button>
 
     <select id="yearSelect" class="toolbar">
         <option value="2026-2027">2026-2027</option>
