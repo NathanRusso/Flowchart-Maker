@@ -140,7 +140,8 @@ async function getTemplateFlowchart(filename) {
     if (!filename) { pageTitle.textContent = defaultTitle; return; };
     const year = yearSelect.value;
     const template  = (await import(`/json/templates/${year}/${filename}`, { with: { type: "json" } })).default;
-    generateFlowchartFromObject(filename, template, false, true);
+    const filenameFormatted = filename.replace(/\.json$/i, "");
+    generateFlowchartFromObject(filenameFormatted, template, false, true);
 }
 
 /**
@@ -149,11 +150,11 @@ async function getTemplateFlowchart(filename) {
  * @param {*} file - the given flowchart file object.
  */
 async function processUploadedFile(file) {
-    const filename = file.name.replace(/\.json$/i, "");
-    load.setUploadedFilename(filename);
+    const filenameFormatted = file.name.replace(/\.json$/i, "");
+    load.setUploadedFilename(filenameFormatted);
     const fileText = await file.text();
     const fileData = JSON.parse(fileText);
-    generateFlowchartFromObject(filename, fileData, true, false);
+    generateFlowchartFromObject(filenameFormatted, fileData, true, false);
     fileInput.value = ""; // Makes sure the same file can be uploaded in a row
 }
 
@@ -270,7 +271,7 @@ function downloadFlowchartJSON() {
  */
 function downloadFlowchartPDF() {
     // Creates the PDF abd saves the flowchart onto your computer
-    const options = {
+    /*const options = {
         margin: 1,
         filename: `${load.getCurrentFlowchartFilename()}.pdf`,
         image: {
@@ -285,7 +286,10 @@ function downloadFlowchartPDF() {
             mode: 'avoid-all'
         }
     }
-    html2pdf().set(options).from(document.body).save()
+    // html2pdf().set(options).from(document.body).save()*/
+    document.title = `${load.getCurrentFlowchartFilename()}.pdf`;
+    window.print();
+    document.title = "Flowchart Maker"
 
     // Closes the dropdown
     downloadFlowchartOptions.style.display = "none";

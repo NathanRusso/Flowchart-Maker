@@ -32,6 +32,14 @@ h2, h3, h4 {
 }
 
 @media print {
+    #flowchartBody {
+        zoom: 70%;
+    }
+
+    #pageTitle, #flowchartNotesTitle, #flowchartNotesList {
+        zoom: 90%;
+    }
+
     [data-html2canvas-ignore], .toolbar {
         display: none !important;
     }
