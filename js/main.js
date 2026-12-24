@@ -248,7 +248,8 @@ function downloadFlowchartJSON() {
     const jsonObjectUrl = URL.createObjectURL(jsonBlob);
 
     // Gets and sets the flowchart filename
-    const jsonFilename = `${load.getCurrentFlowchartFilename()}.json`
+    const jsonFilename = load.getCurrentFlowchartFilename();
+    const jsonFilenameFormatted = `${jsonFilename}.json`;
 
     // Saves the current flowchart to local storage
     load.setLocalFlowchart(jsonFilename, json);
@@ -256,7 +257,7 @@ function downloadFlowchartJSON() {
     // Saves the flowchart onto your computer
     const anchor = document.createElement("a");
     anchor.href = jsonObjectUrl;
-    anchor.download = jsonFilename;
+    anchor.download = jsonFilenameFormatted;
     anchor.click();
     URL.revokeObjectURL(jsonObjectUrl);
 
@@ -271,9 +272,20 @@ function downloadFlowchartPDF() {
     // Creates the PDF abd saves the flowchart onto your computer
     const options = {
         margin: 1,
-        filename: `${load.getCurrentFlowchartFilename()}.pdf`
+        filename: `${load.getCurrentFlowchartFilename()}.pdf`,
+        image: {
+            type: 'png'
+        },
+        html2canvas: {
+            ignoreElements: (element) =>
+                element.hasAttribute('data-html2canvas-ignore') ||
+                element.classList.contains('toolbar')
+        },
+        pagebreak: {
+            mode: 'avoid-all'
+        }
     }
-    html2pdf().set(options).from(flowchartBody).save()
+    html2pdf().set(options).from(document.body).save()
 
     // Closes the dropdown
     downloadFlowchartOptions.style.display = "none";

@@ -31,6 +31,22 @@ h2, h3, h4 {
     }
 }
 
+@media print {
+    [data-html2canvas-ignore], .toolbar {
+        display: none !important;
+    }
+
+    .year-divider {
+        display: block !important;
+        height: 15px !important;
+        min-height: 15px !important;
+        margin: 5px 0 !important;
+        background-color: var(--divider-color) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
+
 @keyframes fadeInEffect {
     from { opacity: 0; }
     to { opacity: 1; }
