@@ -40,10 +40,12 @@ h2, h3, h4 {
         zoom: 90%;
     }
 
+    /* Blocks these elements from being printed */
     [data-html2canvas-ignore], .toolbar {
         display: none !important;
     }
 
+    /* Makes sure the year dividers persist */
     .year-divider {
         display: block !important;
         height: 15px !important;
@@ -52,6 +54,17 @@ h2, h3, h4 {
         background-color: var(--divider-color) !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+    }
+
+    /* Removes the dropdown arrow for any <select> */
+    select {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+    }
+
+    /* Blocks any of the placeholder text from being printed */
+    input::placeholder, textarea::placeholder {
+        color: transparent !important;
     }
 }
 

@@ -270,23 +270,10 @@ function downloadFlowchartJSON() {
  * Converts the current flowchart into a PDF file and downloads it onto your computer.
  */
 function downloadFlowchartPDF() {
-    // Creates the PDF abd saves the flowchart onto your computer
-    /*const options = {
-        margin: 1,
-        filename: `${load.getCurrentFlowchartFilename()}.pdf`,
-        image: {
-            type: 'png'
-        },
-        html2canvas: {
-            ignoreElements: (element) =>
-                element.hasAttribute('data-html2canvas-ignore') ||
-                element.classList.contains('toolbar')
-        },
-        pagebreak: {
-            mode: 'avoid-all'
-        }
-    }
-    // html2pdf().set(options).from(document.body).save()*/
+    // Inform the user of the limitations
+    alert("This will open the print dialog. You will need to select 'Save as PDF'.");
+
+    // Creates the PDF and saves the flowchart onto your computer
     document.title = `${load.getCurrentFlowchartFilename()}.pdf`;
     window.print();
     document.title = "Flowchart Maker"
