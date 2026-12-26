@@ -9,10 +9,13 @@
     <link rel="icon" href="/favicon.ico">
     <link rel="preconnect" href="https://rsms.me">
     <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="/css/style.css">
+    <script>document.documentElement.style.colorScheme = localStorage.getItem("theme") ?? "";</script>
 </head>
 <body>
     <h1>About Flowchart Maker</h1>
+    <button id="themeToggleButton" class="toolbar" type="button" title="Toggle dark/light mode" aria-label="Toggle dark/light mode"><i id="themeToggleIcon" class="fa-solid fa-moon"></i></button>
     <p>
         This website was created by <b>Nathan D. Russo</b>.
         <a href="https://github.com/NathanRusso/Flowchart-Maker">View the source code on GitHub.</a>
@@ -251,5 +254,6 @@
         <li><a href="https://okd.io/">OpenShift (OKD)</a> - Kubernetes-based container platform used to deploy and manage the website. Hosted by <a href="https://csh.rit.edu/">CSH</a></li>
     </ul>
 
+    <script type="module" src="/js/about.js"></script>
 </body>
 </html>

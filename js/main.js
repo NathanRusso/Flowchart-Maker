@@ -8,6 +8,7 @@ import * as load from "/js/load.js";
 import * as match from "/js/match.js";
 import * as popup from "/js/popup.js";
 import * as single from "/js/single.js";
+import * as theme from "/js/theme.js";
 
 //------------------------------ DATA BELOW ------------------------------//
 
@@ -63,6 +64,9 @@ hideCheckboxesButton.addEventListener("click", hideCheckboxes);
 //------------------------------ INITIALIZATION BELOW ------------------------------//
 
 load.makeSortable(transferDiv);
+
+// Sets up the dark/light mode toggle
+theme.bindThemeToggle();
 
 // Fill the template dropdown with flowcharts from the current year
 updateTemplateFlowcharts(yearSelect.value);

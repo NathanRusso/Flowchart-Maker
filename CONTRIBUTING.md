@@ -19,7 +19,7 @@ Table of Contents:
 - [X] Save and load flowcharts automatically through local storage
 - [X] Have the ability to export a flowchart into a PDF
 - [X] Add the ability to create and delete course blocks
-- [ ] Add a dark/light mode toggle to the top right of the screen
+- [X] Add a dark/light mode toggle to the top right of the screen
 - [ ] Add optional patterns corresponding to colors for people with color blindness
 
 ### Things to Improve
